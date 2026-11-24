@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<title>PDF转Word - 在线免费把PDF转成Word文档（本地处理不上传）- 知办库</title>
+<meta name="description" content="在线免费把 PDF 转成 Word(.docx)，浏览器本地处理不上传文件，无需注册。支持多页 PDF、保留段落结构，转完直接下载可编辑的 Word 文档。">
+<meta name="keywords" content="pdf转word,pdf转docx,pdf在线转换,免费pdf转word,pdf文字提取,合并pdf转word">
+<link rel="canonical" href="https://www.zhibanku.com/tools/pdf-to-word.html">
+<meta property="og:site_name" content="知办库">
+<meta property="og:title" content="PDF转Word - 在线免费PDF转Word文档（本地处理）- 知办库">
+<meta property="og:description" content="在线免费把 PDF 转成可编辑的 Word 文档，浏览器本地处理不上传，无需注册。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zhibanku.com/tools/pdf-to-word.html">
+<link rel="stylesheet" href="/static/css/style.css?v=20260830a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF转Word","url":"https://www.zhibanku.com/tools/pdf-to-word.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"在线免费把 PDF 转成可编辑的 Word 文档，浏览器本地处理不上传。","featureList":["pdf转word","pdf转docx","pdf文字提取","批量pdf转word"]}</script>
+<style>
+.pdfw-wrap{max-width:860px;margin:0 auto}
+.pdfw-drop{border:2px dashed #c7d2e0;border-radius:14px;padding:44px 20px;text-align:center;background:#fafcff;transition:.2s;cursor:pointer}
+.pdfw-drop.on{border-color:#2f6fed;background:#eef4ff}
+.pdfw-drop h3{margin:0 0 8px;font-size:19px;color:#1d2b3a}
+.pdfw-drop p{margin:0;color:#6b7a8c;font-size:14px}
+.pdfw-file{display:none;margin:16px 0;padding:14px 16px;border:1px solid #e3e9f2;border-radius:10px;background:#fff}
+.pdfw-file.show{display:block}
+.pdfw-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pdfw-name{font-weight:600;color:#1d2b3a;word-break:break-all}
+.pdfw-meta{color:#7b8798;font-size:13px;margin-top:4px}
+.pdfw-btn{display:inline-block;border:0;border-radius:10px;padding:12px 26px;font-size:15px;font-weight:600;cursor:pointer;transition:.2s}
+.pdfw-main{background:#2f6fed;color:#fff}
+.pdfw-main:disabled{background:#b9c7dc;cursor:not-allowed}
+.pdfw-main:not(:disabled):hover{background:#1f5bd0}
+.pdfw-ghost{background:#eef2f8;color:#33455c}
+.pdfw-ghost:hover{background:#e2e9f4}
+.pdfw-bar{height:8px;background:#e8eef7;border-radius:6px;overflow:hidden;margin-top:14px}
+.pdfw-bar>i{display:block;height:100%;width:0;background:#2f6fed;transition:width .25s}
+.pdfw-msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;display:none}
+.pdfw-msg.show{display:block}
+.pdfw-ok{background:#eaf7ee;color:#1f7a45;border:1px solid #bfe6cd}
+.pdfw-err{background:#fdeeee;color:#a12b2b;border:1px solid #f6c9c9}
+.pdfw-tip{background:#fff8e6;color:#8a6100;border:1px solid #ffe1a8}
+.pdfw-opt{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#44576d}
+.pdfw-opt label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.pdfw-note{margin-top:26px;padding:16px 18px;border-radius:12px;background:#f7f9fc;border:1px solid #e6ecf5;font-size:14px;color:#4a5c72;line-height:1.75}
+.pdfw-note b{color:#1d2b3a}
+.pdfw-faq{margin-top:26px}
+.pdfw-faq h2{font-size:20px;margin:0 0 14px}
+.pdfw-faq dt{font-weight:600;color:#1d2b3a;margin-top:14px}
+.pdfw-faq dd{margin:6px 0 0;color:#4a5c72;line-height:1.8;font-size:14px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/"><span class="logo-mark">知</span>知办库</a>
+    <nav class="main-nav">
+      <a href="/ai/">AI 工具</a>
+      <a href="/github/">开源项目</a>
+      <a href="/software/">软件工具</a>
+      <a href="/apk/">📱 安卓应用</a>
+      <a href="/templates/">办公模板</a>
+      <a href="/tutorial/">效率教程</a>
+      <a href="/pdf-tools.html">📄 PDF 工具</a>
+      <a href="/image-tools.html">🖼️ 图片工具</a>
+      <a href="/tools/">在线工具</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" style="padding:26px 0 60px">
+  <div class="zbk-topnav" style="margin-bottom:12px">
+    <a href="/" style="display:inline-block;padding:7px 14px;border-radius:8px;background:#eef2f8;color:#33455c;font-size:14px;text-decoration:none">← 返回首页</a>
+  </div>
+  <nav style="font-size:13px;color:#7b8798;margin-bottom:14px">
+    <a href="/">首页</a> › <a href="/tools/">在线工具</a> › <span>PDF转Word</span>
+  </nav>
+
+  <div class="pdfw-wrap">
+    <h1 style="font-size:26px;margin:0 0 8px">PDF 转 Word</h1>
+    <p class="lead" style="color:#5b6b7d;margin:0 0 20px;line-height:1.85">
+      把 PDF 转成可编辑的 Word 文档：<b>点击下方虚线框选择文件</b>（也可以直接把 PDF 拖进去），
+      选好后点「开始转换」按钮，等进度条走完，<b>结果就在下方出现「下载 Word 文档」按钮</b>，点它保存即可。
+      全程在你的浏览器里完成，文件不会上传到服务器，也不用注册。
+    </p>
+
+    <div class="pdfw-drop" id="drop">
+      <h3>点击选择 PDF，或把文件拖到这里</h3>
+      <p>支持多页 PDF · 单文件建议 50MB 以内 · 本地处理不上传</p>
+      <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+    </div>
+
+    <div class="pdfw-file" id="fileBox">
+      <div class="pdfw-row">
+        <div>
+          <div class="pdfw-name" id="fName">—</div>
+          <div class="pdfw-meta" id="fMeta"></div>
+        </div>
+        <button class="pdfw-btn pdfw-ghost" id="reset">重新选择</button>
+      </div>
+      <div class="pdfw-opt">
+        <label><input type="checkbox" id="keepBlank" checked> 保留空行（更接近原文排版）</label>
+        <label><input type="checkbox" id="pageMark"> 每页前加「第 N 页」标记</label>
+      </div>
+      <div class="pdfw-bar"><i id="bar"></i></div>
+      <div class="pdfw-row" style="margin-top:16px">
+        <button class="pdfw-btn pdfw-main" id="go">开始转换</button>
+        <button class="pdfw-btn pdfw-ghost" id="dl" style="display:none">下载 Word 文档</button>
+      </div>
+      <div class="pdfw-msg" id="msg"></div>
+    </div>
+
+    <div class="pdfw-note">
+      <h2 style="font-size:20px;margin:0 0 12px">注意事项</h2>
+      <b>转换范围（使用前请先看）</b><br>
+      本工具提取 PDF 中的<b>文字内容</b>并生成可编辑的 Word 文档，保留段落与换行结构。<br>
+      · 支持：文字型 PDF（Word/浏览器/排版软件导出的 PDF）、多页合并成一个 Word<br>
+      · 不保留：复杂表格线、图片、字体样式、多栏排版（转出来是纯文字 + 段落）<br>
+      · 扫描件（图片型 PDF）提不出文字，需要先做 OCR——本站另有「PDF OCR 文字识别」工具<br>
+      <b>所有处理都在你的浏览器里完成，文件不会上传到任何服务器。</b>
+    </div>
+
+    <div class="pdfw-faq">
+      <h2>常见问题</h2>
+      <details style="margin-top:12px;padding:12px 14px;border:1px solid #e6ecf5;border-radius:10px;background:#fbfcfe">
+        <summary style="cursor:pointer;font-weight:600;color:#1d2b3a">转换后格式乱了怎么办？</summary>
+        <p style="margin:10px 0 0;color:#4a5c72;line-height:1.8;font-size:14px">PDF 是「版式文档」，Word 是「流式文档」，两者结构不同。本工具按文字顺序还原段落，表格线和多栏排版会被拉平成纯文字。如果需要精确还原排版，建议用 Adobe Acrobat 等专业软件处理。</p>
+      </details>
+      <details style="margin-top:10px;padding:12px 14px;border:1px solid #e6ecf5;border-radius:10px;background:#fbfcfe">
+        <summary style="cursor:pointer;font-weight:600;color:#1d2b3a">扫描版 PDF 能转吗？</summary>
+        <p style="margin:10px 0 0;color:#4a5c72;line-height:1.8;font-size:14px">不能。扫描件本质是图片，没有文字层，转换出来会是空的。请先用本站的 PDF OCR 文字识别工具提取文字，再转成 Word。</p>
+      </details>
+      <details style="margin-top:10px;padding:12px 14px;border:1px solid #e6ecf5;border-radius:10px;background:#fbfcfe">
+        <summary style="cursor:pointer;font-weight:600;color:#1d2b3a">文件会上传到你们服务器吗？</summary>
+        <p style="margin:10px 0 0;color:#4a5c72;line-height:1.8;font-size:14px">不会。整个转换用浏览器里的 JavaScript 完成，文件不出你的电脑。断网也能用，只要页面已经打开过。</p>
+      </details>
+      <details style="margin-top:10px;padding:12px 14px;border:1px solid #e6ecf5;border-radius:10px;background:#fbfcfe">
+        <summary style="cursor:pointer;font-weight:600;color:#1d2b3a">有文件大小限制吗？</summary>
+        <p style="margin:10px 0 0;color:#4a5c72;line-height:1.8;font-size:14px">没有硬性限制，但超过 100MB 的文件会占用较多内存，建议先拆分再转换，或者分批处理。</p>
+      </details>
+      <details style="margin-top:10px;padding:12px 14px;border:1px solid #e6ecf5;border-radius:10px;background:#fbfcfe">
+        <summary style="cursor:pointer;font-weight:600;color:#1d2b3a">要花钱吗？要注册吗？</summary>
+        <p style="margin:10px 0 0;color:#4a5c72;line-height:1.8;font-size:14px">完全免费，不需要注册、不需要登录、没有次数限制，转换出来的文档也没有水印。</p>
+      </details>
+    </div>
+
+    <div style="margin-top:32px">
+      <h2 style="font-size:20px;margin:0 0 14px">相关工具</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+        <a href="/tools/word-count.html" style="display:block;padding:14px 16px;border:1px solid #e6ecf5;border-radius:10px;background:#fff;color:#33455c;text-decoration:none">🔢 字数统计工具</a>
+        <a href="/tools/file-hash-checker.html" style="display:block;padding:14px 16px;border:1px solid #e6ecf5;border-radius:10px;background:#fff;color:#33455c;text-decoration:none">🧮 文件哈希校验</a>
+        <a href="/tools/text-diff.html" style="display:block;padding:14px 16px;border:1px solid #e6ecf5;border-radius:10px;background:#fff;color:#33455c;text-decoration:none">🔀 文本差异对比</a>
+        <a href="/tools/base64-file-encoder.html" style="display:block;padding:14px 16px;border:1px solid #e6ecf5;border-radius:10px;background:#fff;color:#33455c;text-decoration:none">📄 Base64 文件编码</a>
+        <a href="/tools/csv-json.html" style="display:block;padding:14px 16px;border:1px solid #e6ecf5;border-radius:10px;background:#fff;color:#33455c;text-decoration:none">📊 CSV 转 JSON</a>
+        <a href="/pdf-tools/pdf-to-image.html" style="display:block;padding:14px 16px;border:1px solid #e6ecf5;border-radius:10px;background:#fff;color:#33455c;text-decoration:none">🖼️ PDF 转图片</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 知办库 · <a href="/about.html">关于</a> · <a href="/privacy.html">隐私政策</a> · <a href="/contact.html">联系我们</a></p>
+    <p style="color:#8899aa;font-size:13px">所有工具均为纯前端实现，文件本地处理不上传</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(function () {
+  var PDFJS = window.pdfjsLib;
+  if (PDFJS) {
+    PDFJS.GlobalWorkerOptions.workerSrc =
+      'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  }
+  var drop = document.getElementById('drop');
+  var input = document.getElementById('file');
+  var box = document.getElementById('fileBox');
+  var fName = document.getElementById('fName');
+  var fMeta = document.getElementById('fMeta');
+  var goBtn = document.getElementById('go');
+  var dlBtn = document.getElementById('dl');
+  var resetBtn = document.getElementById('reset');
+  var bar = document.getElementById('bar');
+  var msg = document.getElementById('msg');
+  var curFile = null, curBlob = null, curName = '';
+
+  function say(text, kind) {
+    msg.className = 'pdfw-msg show ' + (kind || 'pdfw-tip');
+    msg.textContent = text;
+  }
+  function clearSay() { msg.className = 'pdfw-msg'; msg.textContent = ''; }
+  function fmtSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
+  }
+
+  drop.addEventListener('click', function () { input.click(); });
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('on'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('on'); });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault(); drop.classList.remove('on');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]);
+  });
+  input.addEventListener('change', function () {
+    if (input.files && input.files[0]) pick(input.files[0]);
+  });
+
+  function pick(f) {
+    if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') {
+      say('请选择 PDF 文件', 'pdfw-err'); return;
+    }
+    curFile = f; curBlob = null;
+    curName = f.name.replace(/\.pdf$/i, '') + '.docx';
+    fName.textContent = f.name;
+    fMeta.textContent = fmtSize(f.size);
+    box.classList.add('show');
+    dlBtn.style.display = 'none';
+    bar.style.width = '0';
+    clearSay();
+    say('文件已就绪，点击「开始转换」', 'pdfw-tip');
+  }
+
+  resetBtn.addEventListener('click', function () {
+    curFile = null; curBlob = null; input.value = '';
+    box.classList.remove('show'); dlBtn.style.display = 'none';
+    bar.style.width = '0'; clearSay();
+  });
+
+  // ---- 按 y 坐标把 text items 组装成行 ----
+  function itemsToLines(items) {
+    var lines = [], cur = null, curY = null;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it.str) continue;
+      var y = Math.round((it.transform ? it.transform[5] : 0) * 10) / 10;
+      if (curY === null || Math.abs(y - curY) > 3) {
+        if (cur) lines.push(cur);
+        cur = [it.str];
+        curY = y;
+      } else {
+        cur.push(it.str);
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines.map(function (arr) {
+      return arr.join('').replace(/\s+$/g, '');
+    });
+  }
+
+  // ---- 生成最小可用的 docx（OOXML 三件套）----
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function buildDocx(paragraphs) {
+    var body = paragraphs.map(function (p) {
+      if (p === '') return '<w:p/>';
+      return '<w:p><w:r><w:t xml:space="preserve">' + esc(p) + '</w:t></w:r></w:p>';
+    }).join('');
+    var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:body>' + body +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+      '<w:pgMar w:top="1440" w:right="1800" w:bottom="1440" w:left="1800"/></w:sectPr>' +
+      '</w:body></w:document>';
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '</Types>';
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      '</Relationships>';
+    var zip = new JSZip();
+    zip.file('[Content_Types].xml', ct);
+    zip.folder('_rels').file('.rels', rels);
+    zip.folder('word').file('document.xml', doc);
+    return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+
+  goBtn.addEventListener('click', function () {
+    if (!curFile) return;
+    if (!PDFJS || !window.JSZip) {
+      say('库加载失败，请刷新页面重试（需要联网加载 pdf.js）', 'pdfw-err'); return;
+    }
+    goBtn.disabled = true;
+    dlBtn.style.display = 'none';
+    bar.style.width = '5%';
+    say('正在解析 PDF…', 'pdfw-tip');
+
+    var reader = new FileReader();
+    reader.onload = function () {
+      var task = PDFJS.getDocument({ data: new Uint8Array(reader.result) });
+      task.promise.then(function (pdf) {
+        var total = pdf.numPages;
+        var paras = [];
+        var keepBlank = document.getElementById('keepBlank').checked;
+        var pageMark = document.getElementById('pageMark').checked;
+        var pageNo = 1;
+
+        function doPage(n) {
+          return pdf.getPage(n).then(function (page) {
+            return page.getTextContent().then(function (tc) {
+              if (pageMark) paras.push('第 ' + n + ' 页');
+              var lines = itemsToLines(tc.items);
+              lines.forEach(function (ln) {
+                if (ln === '' && !keepBlank) return;
+                paras.push(ln);
+              });
+              if (keepBlank) paras.push('');
+              bar.style.width = Math.round(5 + (n / total) * 80) + '%';
+              say('正在转换：第 ' + n + ' / ' + total + ' 页', 'pdfw-tip');
+              if (n < total) return doPage(n + 1);
+            });
+          });
+        }
+
+        return doPage(1).then(function () {
+          bar.style.width = '90%';
+          say('正在打包 Word 文档…', 'pdfw-tip');
+          return buildDocx(paras);
+        }).then(function (blob) {
+          curBlob = blob;
+          bar.style.width = '100%';
+          var words = paras.join('').length;
+          if (words < 20) {
+            say('这个 PDF 几乎没有文字层，可能是扫描件。请用「PDF OCR」工具先识别文字。', 'pdfw-err');
+            goBtn.disabled = false;
+            return;
+          }
+          say('转换完成，共 ' + total + ' 页、约 ' + words + ' 字。点击「下载 Word 文档」保存。', 'pdfw-ok');
+          dlBtn.style.display = 'inline-block';
+          goBtn.disabled = false;
+        });
+      }).catch(function (err) {
+        say('解析失败：' + (err && err.message ? err.message : '文件可能已加密或损坏'), 'pdfw-err');
+        goBtn.disabled = false;
+        bar.style.width = '0';
+      });
+    };
+    reader.onerror = function () {
+      say('读取文件失败', 'pdfw-err'); goBtn.disabled = false;
+    };
+    reader.readAsArrayBuffer(curFile);
+  });
+
+  dlBtn.addEventListener('click', function () {
+    if (!curBlob) return;
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(curBlob);
+    a.download = curName || 'converted.docx';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(a.href);
+      document.body.removeChild(a);
+    }, 1500);
+  });
+})();
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?" + "c8526b35b208a98d6dbda7d00e43a95e";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<div class="zbk-tool-foot" style="max-width:860px;margin:38px auto 0;padding:18px 16px;border-top:1px solid var(--line,#e5e7eb);font-size:14px;color:#6b7280;line-height:1.9">
+<b style="color:#374151">开源仓库与下载</b>
+<div style="margin-bottom:10px"><a href="https://www.zhibanku.com/" style="color:#2563eb;text-decoration:none;font-weight:600">← 返回知办库首页</a></div>
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+<a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/pdf-to-word" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
+<a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/pdf-to-word" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
+</div>
+<div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/pdf-to-word-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
+</div>
+</body>
+</html>
