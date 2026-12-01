@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码强度检测工具 - 知办库</title>
+    <meta name="description" content="本地检测密码强度，计算熵值与评分，给出改进建议，全程离线不泄露。">
+    <link rel="canonical" href="https://www.zhibanku.com/tools/password-strength.html">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #f0f4f8; color: #1e2a3a; line-height: 1.6; }
+        .container { max-width: 920px; margin: 0 auto; padding: 16px; }
+        main { background: #fff; border-radius: 16px; padding: 32px 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-top: 16px; }
+        h1 { font-size: 28px; color: #0f2a4a; margin-bottom: 8px; }
+        .lead { font-size: 15px; color: #4a5a6a; margin-bottom: 28px; padding: 12px 16px; background: #f7faff; border-left: 4px solid #1a5fe0; border-radius: 0 8px 8px 0; }
+        h2 { font-size: 20px; color: #0f2a4a; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e8eef5; }
+        .input-area { margin-bottom: 20px; }
+        .input-area label { display: block; font-weight: 600; margin-bottom: 8px; color: #2a3a4a; }
+        .input-area input[type="password"], .input-area input[type="text"] { width: 100%; padding: 14px 16px; font-size: 16px; border: 2px solid #d0dbe8; border-radius: 10px; transition: border-color 0.2s; background: #fafcff; }
+        .input-area input:focus { outline: none; border-color: #1a5fe0; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+        .btn { padding: 10px 18px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+        .btn-primary { background: #1a5fe0; color: #fff; }
+        .btn-primary:hover { background: #1449b0; }
+        .btn-secondary { background: #e8eef5; color: #1e2a3a; }
+        .btn-secondary:hover { background: #d0dbe8; }
+        .btn-outline { background: #fff; border: 2px solid #1a5fe0; color: #1a5fe0; }
+        .btn-outline:hover { background: #f0f5ff; }
+        .preset-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+        .preset-btn { padding: 8px 14px; border: 1px solid #c0cfe0; background: #f8fafc; border-radius: 20px; font-size: 13px; cursor: pointer; transition: all 0.2s; color: #2a3a4a; }
+        .preset-btn:hover { border-color: #1a5fe0; background: #eef4ff; color: #1a5fe0; }
+        .result-area { background: #f8fafc; border: 2px solid #e0e8f0; border-radius: 12px; padding: 20px; margin-top: 16px; }
+        .score-display { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+        .score-circle { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #fff; flex-shrink: 0; }
+        .score-info { flex: 1; min-width: 200px; }
+        .score-label { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+        .entropy { font-size: 14px; color: #5a6a7a; }
+        .progress-bar { height: 10px; background: #e0e8f0; border-radius: 5px; margin: 12px 0; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 5px; transition: width 0.4s ease; }
+        .suggestions { margin-top: 16px; }
+        .suggestions h3 { font-size: 16px; margin-bottom: 8px; color: #2a3a4a; }
+        .suggestions ul { padding-left: 20px; }
+        .suggestions li { margin-bottom: 6px; font-size: 14px; color: #4a5a6a; }
+        .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: #4a5a6a; }
+        .checkbox-row input { width: 16px; height: 16px; }
+        .note-list { padding-left: 20px; }
+        .note-list li { margin-bottom: 8px; font-size: 14px; color: #4a5a6a; }
+        .steps { padding-left: 20px; }
+        .steps li { margin-bottom: 10px; font-size: 15px; }
+        details { background: #f8fafc; border: 1px solid #e0e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+        summary { cursor: pointer; font-weight: 600; color: #1a5fe0; font-size: 15px; }
+        details p { margin-top: 8px; font-size: 14px; color: #4a5a6a; }
+        .tool-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+        .tool-links a { display: block; padding: 10px 14px; background: #f4f8ff; border: 1px solid #cddffa; border-radius: 8px; color: #1449b0; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .tool-links a:hover { background: #e4efff; border-color: #1a5fe0; }
+        footer { text-align: center; padding: 24px 16px; color: #7a8a9a; font-size: 13px; }
+        footer a { color: #1a5fe0; text-decoration: none; margin: 0 8px; }
+        .strength-weak { background: #e74c3c; }
+        .strength-fair { background: #f39c12; }
+        .strength-good { background: #27ae60; }
+        .strength-strong { background: #1a5fe0; }
+        .strength-excellent { background: #8e44ad; }
+        @media (max-width: 600px) {
+            main { padding: 20px 16px; }
+            h1 { font-size: 24px; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<nav class="zbk-topnav" style="max-width:920px;margin:0 auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;line-height:1.6"><a href="/" style="display:inline-block;padding:7px 14px;border:1px solid #cddffa;background:#f4f8ff;color:#1449b0;border-radius:8px;text-decoration:none;font-weight:600">&larr; 返回首页</a><a href="/tools/" style="display:inline-block;padding:7px 14px;color:#1a5fe0;text-decoration:none">在线工具</a></nav>
+<div class="container">
+    <main>
+        <h1>密码强度检测工具</h1>
+        <p class="lead">本工具在浏览器本地计算您输入密码的熵值与强度评分，并给出具体改进建议。您只需在下方输入框中输入或粘贴待检测的密码，然后点击「检测强度」按钮，结果会立即显示在下方区域，包括强度等级、熵值、破解时间估算以及改进建议。整个过程完全离线运行，密码不会离开您的设备，请放心使用。</p>
+
+        <div class="input-area">
+            <label for="passwordInput">请输入要检测的密码</label>
+            <input type="password" id="passwordInput" placeholder="在此输入密码，例如：Abc@123456" autocomplete="off">
+            <div class="checkbox-row">
+                <input type="checkbox" id="showPwd">
+                <label for="showPwd" style="margin:0;font-weight:400;cursor:pointer;">显示密码</label>
+            </div>
+        </div>
+
+        <div class="preset-group">
+            <span style="font-size:13px;color:#7a8a9a;align-self:center;">快捷预设：</span>
+            <button class="preset-btn" data-preset="123456">纯数字弱密码</button>
+            <button class="preset-btn" data-preset="password">常见弱密码</button>
+            <button class="preset-btn" data-preset="Abc123456">中等强度</button>
+            <button class="preset-btn" data-preset="Tr0ub4dor&3">较强密码</button>
+            <button class="preset-btn" data-preset="K#9pL!v2Qx@7zW">强密码示例</button>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" id="checkBtn">检测强度</button>
+            <button class="btn btn-secondary" id="resetBtn">重置</button>
+        </div>
+
+        <div class="result-area" id="resultArea" style="display:none;">
+            <div class="score-display">
+                <div class="score-circle" id="scoreCircle">--</div>
+                <div class="score-info">
+                    <div class="score-label" id="scoreLabel">等待检测</div>
+                    <div class="entropy" id="entropyInfo">熵值：-- 位</div>
+                    <div class="entropy" id="crackTime">破解时间估算：--</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+            <div class="suggestions" id="suggestionsArea">
+                <h3>改进建议</h3>
+                <ul id="suggestionsList"></ul>
+            </div>
+            <div class="action-row">
+                <button class="btn btn-outline" id="copyBtn">复制结果</button>
+            </div>
+        </div>
+
+        <h2>注意事项</h2>
+        <ul class="note-list">
+            <li>本工具完全在浏览器本地运行，密码不会上传到任何服务器，请放心使用。</li>
+            <li>检测基于常见密码模式与字符集组合计算熵值，不代表绝对安全，仅供安全参考。</li>
+            <li>建议使用 12 位以上、包含大小写字母、数字和特殊符号的密码。</li>
+            <li>请勿在公共电脑上使用本工具检测重要密码，以防被键盘记录器窃取。</li>
+            <li>本工具不存储任何历史记录，刷新页面后所有数据自动清除。</li>
+            <li>破解时间估算基于每秒 10 亿次尝试的假设，实际可能因算力提升而缩短。</li>
+        </ul>
+
+        <h2>怎么用</h2>
+        <ol class="steps">
+            <li>在输入框中输入或粘贴您想检测的密码，也可以点击上方「快捷预设」按钮快速填入示例密码。</li>
+            <li>点击「检测强度」按钮，系统会立即分析密码并显示结果。</li>
+            <li>在下方结果区域查看强度等级、熵值、破解时间估算和改进建议。</li>
+            <li>如需复制检测结果，点击「复制结果」按钮即可复制到剪贴板。</li>
+            <li>点击「重置」按钮可清空输入和结果，重新检测其他密码。</li>
+        </ol>
+
+        <h2>常见问题</h2>
+        <details>
+            <summary>密码强度是如何计算的</summary>
+            <p>工具根据密码长度、使用的字符集种类（小写字母、大写字母、数字、特殊符号）以及常见模式匹配来计算熵值，熵值越高代表强度越高。</p>
+        </details>
+        <details>
+            <summary>为什么我的长密码评分不高</summary>
+            <p>如果密码包含常见单词、连续数字或重复字符，即使长度较长也会被降权。建议使用随机组合的字符，避免可预测的模式。</p>
+        </details>
+        <details>
+            <summary>破解时间估算是怎么来的</summary>
+            <p>根据密码熵值和假设每秒 10 亿次暴力破解尝试来估算。实际破解时间取决于攻击者的算力，此数值仅供安全参考。</p>
+        </details>
+        <details>
+            <summary>检测结果会泄露我的密码吗</summary>
+            <p>完全不会。所有计算都在您的浏览器本地完成，没有任何数据发送到网络，密码不会离开您的设备。</p>
+        </details>
+
+        <h2>相关工具推荐</h2>
+        <div class="tool-links">
+            <a href="https://zhibanku.com/tools/uuid-generator.html">UUID 批量生成器</a>
+            <a href="https://zhibanku.com/tools/url-encoder.html">URL 编解码工具</a>
+            <a href="https://zhibanku.com/tools/text-to-pinyin.html">汉字转拼音工具</a>
+            <a href="https://zhibanku.com/tools/sql-format.html">SQL 格式化工具</a>
+            <a href="https://zhibanku.com/tools/word-count.html">在线字数统计</a>
+            <a href="https://zhibanku.com/tools/unit-converter.html">常用单位换算</a>
+        </div>
+    </main>
+</div>
+<footer>
+    <a href="/tools/">返回在线工具</a>
+    <span>· 本工具完全在浏览器本地运行，无需联网</span>
+</footer>
+
+<script>
+(function() {
+    'use strict';
+
+    const passwordInput = document.getElementById('passwordInput');
+    const showPwd = document.getElementById('showPwd');
+    const checkBtn = document.getElementById('checkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const resultArea = document.getElementById('resultArea');
+    const scoreCircle = document.getElementById('scoreCircle');
+    const scoreLabel = document.getElementById('scoreLabel');
+    const entropyInfo = document.getElementById('entropyInfo');
+    const crackTime = document.getElementById('crackTime');
+    const progressFill = document.getElementById('progressFill');
+    const suggestionsList = document.getElementById('suggestionsList');
+
+    // 预设按钮
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            passwordInput.value = this.dataset.preset;
+            passwordInput.type = showPwd.checked ? 'text' : 'password';
+            // 自动检测
+            checkPassword();
+        });
+    });
+
+    // 显示密码切换
+    showPwd.addEventListener('change', function() {
+        passwordInput.type = this.checked ? 'text' : 'password';
+    });
+
+    // 检测按钮
+    checkBtn.addEventListener('click', checkPassword);
+
+    // 重置按钮
+    resetBtn.addEventListener('click', function() {
+        passwordInput.value = '';
+        showPwd.checked = false;
+        passwordInput.type = 'password';
+        resultArea.style.display = 'none';
+        passwordInput.focus();
+    });
+
+    // 复制按钮
+    copyBtn.addEventListener('click', function() {
+        const resultText = generateResultText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(resultText).then(function() {
+                alert('结果已复制到剪贴板');
+            }).catch(function() {
+                fallbackCopy(resultText);
+            });
+        } else {
+            fallbackCopy(resultText);
+        }
+    });
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            alert('结果已复制到剪贴板');
+        } catch (err) {
+            alert('复制失败，请手动复制');
+        }
+        document.body.removeChild(textarea);
+    }
+
+    function generateResultText() {
+        const pwd = passwordInput.value;
+        if (!pwd) return '密码为空';
+        const analysis = analyzePassword(pwd);
+        let text = '密码强度检测结果\n';
+        text += '密码：' + pwd + '\n';
+        text += '强度等级：' + analysis.label + '\n';
+        text += '熵值：' + analysis.entropy + ' 位\n';
+        text += '破解时间估算：' + analysis.crackTime + '\n';
+        text += '改进建议：\n';
+        analysis.suggestions.forEach(s => { text += '- ' + s + '\n'; });
+        return text;
+    }
+
+    function checkPassword() {
+        const pwd = passwordInput.value;
+        if (!pwd) {
+            alert('请先输入密码');
+            passwordInput.focus();
+            return;
+        }
+        const analysis = analyzePassword(pwd);
+        displayResult(analysis);
+    }
+
+    function analyzePassword(pwd) {
+        const len = pwd.length;
+        let charSets = 0;
+        let hasLower = /[a-z]/.test(pwd);
+        let hasUpper = /[A-Z]/.test(pwd);
+        let hasDigit = /\d/.test(pwd);
+        let hasSymbol = /[^a-zA-Z0-9]/.test(pwdapse);
+        let hasSymbol2 = /[^a-zA-Z0-9]/.test(pwdhed);
+        let hasSymbol = /[^a-zA-Z0-9]/.test(pwd);
+        
+        if (hasLower) charSets += 26;
+        if (hasUpper) charSets += 26;
+        if (hasDigit) charSets += 10;
+        if (hasSymbol) charSets += 33;
+
+        // 常见弱密码检查
+        const commonWeak = ['123456', 'password', '12345678', 'qwerty', 'abc123', '111111', '123456789', '1234567', 'password1', '12345', '1234567890', '123123', 'admin', 'letmein', 'welcome', 'monkey', 'dragon', 'master', 'login', 'princess'];
+        const lowerPwd = pwd.toLowerCase();
+        let isCommon = commonWeak.includes(lowerPwdipse);
+        let isCommon = commonWeak.includes(lowerPwd);
+
+        // 计算熵值
+        let entropy = 0;
+        if (charSets > 0) {
+            entropy = len * Math.log2(charSets);
+        }
+
+        // 模式惩罚
+        let penalty = 0;
+        // 连续数字
+        if (/\d{3,}/.test(pwd)) penalty += 10;
+        // 连续字母
+        if (/[a-z]{4,}/i.test(pwd)) penalty += 5;
+        // 重复字符
+        const repeats = pwd.match(/(.)\1{2,}/g);
+        if (repeats) penalty += repeats.length * 5;
+        // 常见单词
+        if (/\b(password|admin|qwerty|letmein|welcome|monkey|dragon|master|login|princess)\b/i.test(pwd)) penalty += 15;
+        // 键盘序列
+        if (/qwerty|asdf|zxcv|1234|5678|qaz|wsx|edc|rfv|tgb|yhn|ujm|ik,|ol\./i.test(pwd)) penalty += 10;
+
+        entropy = Math.max(0, entropy - penalty);
+
+        // 强度评级
+        let score = 0;
+        let label = '';
+        let colorClass = '';
+        let suggestions = [];
+
+        if (len === 0) {
+            label = '空密码';
+            colorClass = 'strength-weak';
+        } else if (isCommon) {
+            label = '极弱（常见密码）';
+            colorClass = 'strength-weak';
+            score = 5;
+            suggestions.push('这是最常见的弱密码之一，极易被破解，请立即更换。');
+        } else if (len < 6) {
+            label = '极弱';
+            colorClass = 'strength-weak';
+            score = 10;
+            suggestions.push('密码长度过短，建议至少使用 8 位以上。');
+        } else if (entropy < 30) {
+            label = '弱';
+            colorClass = 'strength-weak';
+            score = 25;
+            suggestions.push('密码强度较弱，建议增加长度和字符种类。');
+        } else if (entropy < 50) {
+            label = '中等';
+            colorClass = 'strength-fair';
+            score = 50;
+            suggestions.push('密码强度一般，建议混合大小写字母、数字和特殊符号。');
+        } else if (entropy < 70) {
+            label = '良好';
+            colorClass = 'strength-good';
+            score = 70;
+            suggestions.push('密码强度良好，可以继续优化以增强安全性。');
+        } else if (entropy < 90) {
+            label = '强';
+            colorClass = 'strength-strong';
+            score = 85;
+            suggestions.push('密码强度较强，请继续保持良好的密码习惯。');
+        } else {
+            label = '极强';
+            colorClass = 'strength-excellent';
+            score = 95;
+            suggestions.push('密码强度极强，非常安全。');
+        }
+
+        // 补充建议
+        if (len < 8 && !isCommon) {
+            suggestions.push('建议将密码长度增加到 12 位以上。');
+        }
+        if (!hasLower || !hasUpper) {
+            suggestions.push('建议同时包含大写和小写字母。');
+        }
+        if (!hasDigit) {
+            suggestions.push('建议包含数字。');
+        }
+        if (!hasSymbol) {
+            suggestions.push('建议包含特殊符号（如 !@#$%^&*）。');
+        }
+        if (penalty > 0 && !isCommon) {
+            suggestions.push('检测到可预测的模式（如连续字符、重复字符），建议使用随机组合。');
+        }
+        if (suggestions.length === 0) {
+            suggestions.push('密码强度很好，无需额外改进。');
+        }
+
+        // 去重
+        suggestions = [...new Set(suggestions)].slice(0, 5);
+
+        // 破解时间估算
+        let crackTimeText = '';
+        const guessesPerSec = 1e9;
+        const guesses = Math.pow(2, entropy);
+        const seconds = guesses / guessesPerSec;
+        if (seconds < 1) {
+            crackTimeText = '瞬间可破解';
+        } else if (seconds < 60) {
+            crackTimeText = Math.ceil(seconds) + ' 秒';
+        } else if (seconds < 3600) {
+            crackTimeText = Math.ceil(seconds / 60) + ' 分钟';
+        } else if (seconds < 86400) {
+            crackTimeText = Math.ceil(seconds / 3600) + ' 小时';
+        } else if (seconds < 31536000) {
+            crackTimeText = Math.ceil(seconds / 86400) + ' 天';
+        } else {
+            const years = seconds / 31536000;
+            if (years < 1000) {
+                crackTimeText = years.toFixed(1) + ' 年';
+            } else if (years < 1e6) {
+                crackTimeText = (years / 1e3).toFixed(1) + ' 千年';
+            } else if (years < 1e9) {
+                crackTimeText = (years / 1e6).toFixed(1) + ' 百万年';
+            } else {
+                crackTimeText = '宇宙毁灭也无法破解';
+            }
+        }
+
+        return {
+            score: score,
+            label: label,
+            colorClass: colorClass,
+            entropy: Math.round(entropy * 10) / 10,
+            crackTime: crackTimeText,
+            suggestions: suggestions
+        };
+    }
+
+    function displayResult(analysis) {
+        resultArea.style.display = 'block';
+        scoreCircle.textContent = analysis.score;
+        scoreCircle.className = 'score-circle ' + analysis.colorClass;
+        scoreLabel.textContent = analysis.label;
+        entropyInfo.textContent = '熵值：' + analysis.entropy + ' 位';
+        crackTime.textContent = '破解时间估算：' + analysis.crackTime;
+        progressFill.style.width = analysis.score + '%';
+        progressFill.className = 'progress-fill ' + analysis.colorClass;
+        suggestionsList.innerHTML = '';
+        analysis.suggestions.forEach(s => {
+            const li = document.createElement('li');
+            li.textContent = s;
+            suggestionsList.appendChild(li);
+        });
+    }
+
+    // 回车触发检测
+    passwordInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            checkPassword();
+        }
+    });
+
+})();
+</script>
+<div class="zbk-tool-foot" style="max-width:860px;margin:38px auto 0;padding:18px 16px;border-top:1px solid var(--line,#e5e7eb);font-size:14px;color:#6b7280;line-height:1.9">
+<b style="color:#374151">开源仓库与下载</b>
+<div style="margin-bottom:10px"><a href="https://www.zhibanku.com/" style="color:#2563eb;text-decoration:none;font-weight:600">← 返回知办库首页</a></div>
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+<a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/password-strength" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
+<a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/password-strength" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
+</div>
+<div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/password-strength-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
+</div>
+</body>
+</html>
