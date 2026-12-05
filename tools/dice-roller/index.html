@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>骰子投掷器 - 多面骰子在线投掷与点数统计</title>
+<meta name="description" content="在线骰子投掷工具，支持自定义面数与个数，一键投掷并显示点数与总和，适合桌游、跑团与随机决策。">
+<link rel="canonical" href="https://www.zhibanku.com/tools/dice-roller.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f0f4f8;
+    color: #1f2937;
+    line-height: 1.7;
+    padding-bottom: 40px;
+  }
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    font-size: 28px;
+    color: #111827;
+    margin: 20px 0 12px;
+    text-align: center;
+  }
+  .lead {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #1a5fe0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0 24px;
+    font-size: 15px;
+    color: #374151;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .card h2 {
+    font-size: 20px;
+    color: #111827;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eef2f7;
+  }
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .control-item {
+    flex: 1;
+    min-width: 140px;
+  }
+  .control-item label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+  .control-item input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #f9fafb;
+    transition: border-color 0.2s;
+  }
+  .control-item input[type="number"]:focus {
+    outline: none;
+    border-color: #1a5fe0;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(26,95,224,0.1);
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .preset-btn {
+    padding: 8px 16px;
+    background: #eef2f7;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .preset-btn:hover {
+    background: #e0e7ef;
+    border-color: #9ca3af;
+  }
+  .primary-btn {
+    padding: 12px 32px;
+    background: #1a5fe0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-right: 10px;
+  }
+  .primary-btn:hover {
+    background: #1449b0;
+  }
+  .secondary-btn {
+    padding: 12px 24px;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .secondary-btn:hover {
+    background: #e5e7eb;
+  }
+  .result-area {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 10px;
+    min-height: 100px;
+  }
+  .result-summary {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 12px;
+  }
+  .dice-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dice-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: #ffffff;
+    border: 2px solid #1a5fe0;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a5fe0;
+  }
+  .result-total {
+    font-size: 16px;
+    color: #374151;
+    margin-bottom: 12px;
+  }
+  .result-total span {
+    font-weight: 700;
+    color: #1a5fe0;
+    font-size: 20px;
+  }
+  .action-row {
+    margin-top: 16px;
+  }
+  .note-list {
+    padding-left: 20px;
+  }
+  .note-list li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #4b5563;
+  }
+  .step-list {
+    padding-left: 20px;
+  }
+  .step-list li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #374151;
+  }
+  details {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  details summary {
+    font-weight: 600;
+    color: #1f2937;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  details p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #4b5563;
+  }
+  .tool-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tool-links a {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #f4f8ff;
+    border: 1px solid #cddffa;
+    border-radius: 8px;
+    color: #1449b0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .tool-links a:hover {
+    background: #e0ebff;
+    border-color: #1a5fe0;
+  }
+  footer {
+    max-width: 920px;
+    margin: 20px auto 0;
+    padding: 20px 16px;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+    font-size: 14px;
+    color: #6b7280;
+  }
+  footer a {
+    color: #1a5fe0;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 24px; }
+    .card { padding: 16px; }
+    .control-group { flex-direction: column; gap: 12px; }
+    .primary-btn { width: 100%; margin-bottom: 8px; }
+    .secondary-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="zbk-topnav" style="max-width:920px;margin:0 auto;padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;line-height:1.6"><a href="/" style="display:inline-block;padding:7px 14px;border:1px solid #cddffa;background:#f4f8ff;color:#1449b0;border-radius:8px;text-decoration:none;font-weight:600">&larr; 返回首页</a><a href="/tools/" style="display:inline-block;padding:7px 14px;color:#1a5fe0;text-decoration:none">在线工具</a></nav>
+
+<main>
+  <h1>🎲 骰子投掷器</h1>
+  
+  <p class="lead">
+    骰子投掷器是一个在线随机数生成工具，专为桌游玩家、跑团主持人和需要随机决策的用户设计。您可以在下方输入骰子的面数（如 6 面、20 面）和投掷个数，然后点击「投掷骰子」按钮，结果会立即显示在下方区域，包括每个骰子的点数和所有骰子的总和。本工具完全在浏览器本地运行，数据不会上传到任何服务器，可放心使用。
+  </p>
+
+  <div class="card">
+    <h2>⚙️ 投掷设置</h2>
+    <div class="control-group">
+      <div class="control-item">
+        <label for="diceSides">骰子面数</label>
+        <input type="number" id="diceSides" min="2" max="1000" value="6" step="1">
+      </div>
+      <div class="control-item">
+        <label for="diceCount">骰子个数</label>
+        <input type="number" id="diceCount" min="1" max="100" value="2" step="1">
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <span style="font-size:14px;color:#6b7280;align-self:center;">快捷预设：</span>
+      <button class="preset-btn" data-sides="6" data-count="1">1 个六面骰</button>
+      <button class="preset-btn" data-sides="6" data-count="2">2 个六面骰</button>
+      <button class="preset-btn" data-sides="20" data-count="1">1 个二十面骰</button>
+      <button class="preset-btn" data-sides="100" data-count="1">1 个百面骰</button>
+      <button class="preset-btn" data-sides="10" data-count="3">3 个十面骰</button>
+    </div>
+
+    <div class="action-row">
+      <button class="primary-btn" id="rollBtn">🎲 投掷骰子</button>
+      <button class="secondary-btn" id="resetBtn">重置</button>
+    </div>
+
+    <div class="result-area" id="resultArea">
+      <p style="color:#9ca3af;text-align:center;padding:20px 0;">点击「投掷骰子」查看结果</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ 注意事项</h2>
+    <ul class="note-list">
+      <li>骰子面数支持 2 到 1000，骰子个数支持 1 到 100，超出范围会被自动修正。</li>
+      <li>本工具使用浏览器内置的随机数生成算法，适合娱乐和日常决策，不应用于赌博或需要加密级随机性的场景。</li>
+      <li>所有投掷结果均在您的浏览器本地生成，不会上传到任何服务器，刷新页面后历史结果会清空。</li>
+      <li>每次点击「投掷骰子」都会重新生成全部随机点数，不会保留上一次的结果。</li>
+      <li>如果骰子个数较多（如 50 个以上），结果区域会滚动显示，避免页面过长影响查看。</li>
+      <li>本工具不支持自定义骰子权重或特殊规则（如爆炸骰、取最高值），如需此类功能请使用专业跑团工具。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📖 怎么用</h2>
+    <ol class="step-list">
+      <li>在「骰子面数」输入框中填写骰子的面数（例如 6 代表六面骰，20 代表二十面骰）。</li>
+      <li>在「骰子个数」输入框中填写您想同时投掷的骰子数量（例如 2 代表一次投两个骰子）。</li>
+      <li>也可以直接点击上方「快捷预设」按钮，一键填入常用配置。</li>
+      <li>点击蓝色「投掷骰子」按钮，结果会立即显示在下方的结果区域中。</li>
+      <li>查看每个骰子的具体点数和总和；如需重新投掷，再次点击「投掷骰子」即可。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>❓ 常见问题</h2>
+    <details>
+      <summary>骰子面数可以设置多大</summary>
+      <p>面数支持 2 到 1000 之间的任意整数。超过 1000 会自动修正为 1000，低于 2 会自动修正为 2。</p>
+    </details>
+    <details>
+      <summary>一次最多能投几个骰子</summary>
+      <p>单次最多支持投掷 100 个骰子。如果输入超过 100，会自动修正为 100，避免页面卡顿。</p>
+    </details>
+    <details>
+      <summary>投掷结果会保存到服务器吗</summary>
+      <p>不会。所有随机数都在您的浏览器本地生成，没有任何网络请求，结果也不会被保存或上传。</p>
+    </details>
+    <details>
+      <summary>这个工具能用于跑团游戏吗</summary>
+      <p>可以。支持常见的 d6、d20、d100 等面数，适合龙与地下城、克苏鲁的呼唤等跑团游戏使用。</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>🔗 相关工具推荐</h2>
+    <div class="tool-links">
+      <a href="https://zhibanku.com/tools/random-name.html">随机姓名生成器</a>
+      <a href="https://zhibanku.com/tools/uuid-generator.html">UUID 批量生成器</a>
+      <a href="https://zhibanku.com/tools/unit-converter.html">常用单位换算</a>
+      <a href="https://zhibanku.com/tools/timezone.html">时区转换工具</a>
+      <a href="https://zhibanku.com/tools/word-count.html">在线字数统计</a>
+      <a href="https://zhibanku.com/tools/shi-jian-chuo-zhuan-huan.html">时间戳转换器</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><a href="/tools/">返回在线工具</a> · 本工具完全在浏览器本地运行，无需联网</p>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var sidesInput = document.getElementById('diceSides');
+  var countInput = document.getElementById('diceCount');
+  var rollBtn = document.getElementById('rollBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var resultArea = document.getElementById('resultArea');
+
+  var presetBtns = document.querySelectorAll('.preset-btn');
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function getSides() {
+    var val = parseInt(sidesInput.value, 10);
+    if (isNaN(val)) return 6;
+    return clamp(val, 2, 1000);
+  }
+
+  function getCount() {
+    var val = parseInt(countInput.value, 10);
+    if (isNaN(val)) return 1;
+    return clamp(val, 1, 100);
+  }
+
+  function rollDice(sides, count) {
+    var results = [];
+    for (var i = 0; i < count; i++) {
+      results.push(Math.floor(Math.random() * sides) + 1);
+    }
+    return results;
+  }
+
+  function renderResults(results, sides) {
+    var total = results.reduce(function(acc, cur) { return acc + cur; }, 0);
+    var html = '';
+    html += '<div class="result-summary">投掷结果（' + sides + ' 面骰 × ' + results.length + ' 个）</div>';
+    html += '<div class="dice-list">';
+    for (var i = 0; i < results.length; i++) {
+      html += '<span class="dice-item">' + results[i] + '</span>';
+    }
+    html += '</div>';
+    html += '<div class="result-total">点数总和：<span>' + total + '</span></div>';
+    resultArea.innerHTML = html;
+  }
+
+  function handleRoll() {
+    var sides = getSides();
+    var count = getCount();
+    sidesInput.value = sides;
+    countInput.value = count;
+    var results = rollDice(sides, count);
+    renderResults(results, sides);
+  }
+
+  function handleReset() {
+    sidesInput.value = 6;
+    countInput.value = 2;
+    resultArea.innerHTML = '<p style="color:#9ca3af;text-align:center;padding:20px 0;">点击「投掷骰子」查看结果</p>';
+  }
+
+  rollBtn.addEventListener('click', handleRoll);
+
+  resetBtn.addEventListener('click', handleReset);
+
+  for (var i = 0; i < presetBtns.length; i++) {
+    presetBtns[i].addEventListener('click', function() {
+      var sides = parseInt(this.getAttribute('data-sides'), 10);
+      var count = parseInt(this.getAttribute('data-count'), 10);
+      sidesInput.value = sides;
+      countInput.value = count;
+      handleRoll();
+    });
+  }
+
+  sidesInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleRoll();
+    }
+  });
+
+  countInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleRoll();
+    }
+  });
+
+})();
+</script>
+
+<div class="zbk-tool-foot" style="max-width:860px;margin:38px auto 0;padding:18px 16px;border-top:1px solid var(--line,#e5e7eb);font-size:14px;color:#6b7280;line-height:1.9">
+<b style="color:#374151">开源仓库与下载</b>
+<div style="margin-bottom:10px"><a href="https://www.zhibanku.com/" style="color:#2563eb;text-decoration:none;font-weight:600">← 返回知办库首页</a></div>
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+<a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/dice-roller" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
+<a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/dice-roller" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
+</div>
+<div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/dice-roller-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
+</div>
+</body>
+</html>
