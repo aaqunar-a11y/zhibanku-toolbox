@@ -2,7 +2,7 @@
 
 > [知办库在线工具](https://www.zhibanku.com/tools/) 的完整前端源码集合 —— 每个工具都是**单文件、零依赖、无网络请求**，下载 `index.html` 双击即可离线使用。
 
-![Tools](https://img.shields.io/badge/tools-79-blue.svg)
+![Tools](https://img.shields.io/badge/tools-80-blue.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 ![Single File](https://img.shields.io/badge/single--file-HTML-orange.svg)
 ![Zero Dependency](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
@@ -71,6 +71,7 @@
 | 密码强度检测工具 - 知办库 | [在线使用](https://www.zhibanku.com/tools/password-strength.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/password-strength) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/password-strength) |
 | PDF转Word - 在线免费把PDF转成Word文档（本地处理不上传）- 知办库 | [在线使用](https://www.zhibanku.com/tools/pdf-to-word.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/pdf-to-word) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/pdf-to-word) |
 | 百分比计算器 | [在线使用](https://www.zhibanku.com/tools/percentage-calc.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/percentage-calc) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/percentage-calc) |
+| 图片整理成扫描件 | [在线使用](https://www.zhibanku.com/tools/photo-scanner.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/photo-scanner) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/photo-scanner) |
 | px 与 rem 换算工具 | [在线使用](https://www.zhibanku.com/tools/px-rem.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/px-rem) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/px-rem) |
 | 离线二维码生成器 | [在线使用](https://www.zhibanku.com/tools/qr-code-generator.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/qr-code-generator) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/qr-code-generator) |
 | 扫码传文件 - 二维码传文件 手机电脑互传 断网可用 P2P点对点 不经过服务器 - 知办库 | [在线使用](https://www.zhibanku.com/tools/qr-transfer.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/qr-transfer) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/qr-transfer) |
@@ -100,7 +101,7 @@
 | 正则表达式测试器 | [在线使用](https://www.zhibanku.com/tools/zheng-ze-ce-shi.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/zheng-ze-ce-shi) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/zheng-ze-ce-shi) |
 | 在线字数统计 | [在线使用](https://www.zhibanku.com/tools/zi-shu-tong-ji.html) | [GitHub](https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/zi-shu-tong-ji) · [Gitee](https://gitee.com/xie881018/go-go-go/tree/main/tools/zi-shu-tong-ji) |
 
-共 79 个工具，源码自动同步自 <https://www.zhibanku.com/tools/>。
+共 80 个工具，源码自动同步自 <https://www.zhibanku.com/tools/>。
 
 ## 🚀 使用方式
 
