@@ -80,8 +80,8 @@
 | --- | --- |
 | [`index.html`](index.html) | 完整工具（单文件，含全部样式与脚本） |
 
-- **SHA-256**：`dc2b5ac6d9c2a83330d95946b6fffb8c8b3272ee2bbfdef67497b3301a5abfe5`
-- **体积**：44031 字节（约 43.0 KB）
+- **SHA-256**：`ddd52cfb2b4e6ac12e4ff46f49c23c02bbbf6528d13fa1d47f921a1cd17a8f95`
+- **体积**：44275 字节（约 43.2 KB）
 
 ## 🔗 相关链接
 

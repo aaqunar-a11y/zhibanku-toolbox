@@ -670,15 +670,20 @@
         return fileToPage(f).then(function(obj){
           var c = obj.canvas;
           var q = detectQuad(c);
+          var autoOk = !!q;
           if (!q) q = defaultQuad(c.width, c.height);
-          var page = { id: 'p' + (seq++) + '_' + Date.now(), name: obj.name, srcCanvas: c, quad: q, resultCanvas: null };
+          var page = { id: 'p' + (seq++) + '_' + Date.now(), name: obj.name, srcCanvas: c, quad: q, resultCanvas: null, autoOk: autoOk };
           pages.push(page);
           activeId = page.id;
         }).catch(function(){ /* 忽略损坏文件 */ });
       });
     });
     chain.then(function(){
-      if (pages.length){ setActive(activeId); setStatus('已添加图片并自动识别纸张四角，可拖动蓝色圆点微调，满意后点击保存'); }
+      if (pages.length){
+        setActive(activeId);
+        var ap = active();
+        setStatus(ap && ap.autoOk ? '已添加图片并自动识别纸张四角，可拖动蓝色圆点微调，满意后点击保存' : '已添加图片：未识别到明显纸张边缘，已按整张图片处理，请拖动四个蓝色圆点对齐纸张四角');
+      }
       else setStatus('没有读取到可用的图片文件');
     });
   }
@@ -855,10 +860,10 @@
 <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
 <a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/photo-scanner" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
 <a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/photo-scanner" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
-<a href="https://pan.quark.cn/s/fc5231de12ec" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
-<a href="https://pan.baidu.com/s/11i9P6Ma-XXq0DqY86y_FRA" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
+<a href="https://pan.quark.cn/s/f91e679f399c" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
+<a href="https://pan.baidu.com/s/1775LO9RDGo_ic6wECx1SMA" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
 </div>
-<div style="margin-top:8px">夸克提取码：<b>7666</b> ｜ 百度提取码：<b>mg4u</b></div>
+<div style="margin-top:8px">夸克提取码：<b>2380</b> ｜ 百度提取码：<b>weu0</b></div>
 <div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/photo-scanner-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
 </div>
 </body>
