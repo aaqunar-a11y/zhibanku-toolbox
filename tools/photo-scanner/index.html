@@ -122,6 +122,7 @@
       <div class="seg" id="fmtSeg">
         <button type="button" data-fmt="png" class="active">PNG 无损</button>
         <button type="button" data-fmt="jpeg">JPG 较小</button>
+        <button type="button" data-fmt="pdf">PDF 文档</button>
       </div>
       <button type="button" class="btn btn-success" id="saveOne">保存当前页</button>
       <button type="button" class="btn btn-primary" id="saveAll">保存全部页</button>
@@ -136,7 +137,7 @@
       <li>点击上方「选择图片」按钮，选中一张或多张纸质文档照片；工具会自动识别纸张边缘，并把文档摆正裁切。</li>
       <li>如果自动裁边不够贴合，在左侧原图上拖动四个蓝色圆点，分别对齐纸张的四个角，右侧会实时更新处理结果。</li>
       <li>在「整理选项」里选择滤镜效果（增强、灰度、黑白扫描）和输出尺寸（自动、A4 竖版、A4 横版），不满意可以点「重新识别四角」或旋转按钮。</li>
-      <li>点击「保存当前页」或「保存全部页」按钮，把整理好的标准扫描件保存到本地，建议用 PNG 格式保留清晰度。</li>
+      <li>点击「保存当前页」或「保存全部页」按钮，把整理好的标准扫描件保存到本地；保存格式可选 PNG 无损、JPG 较小，或选择「PDF 文档」导出为标准 A4 尺寸的 PDF（全部页时会合并成一个多页 PDF 文件）。</li>
     </ol>
   </div>
 
@@ -702,9 +703,119 @@
     setStatus('已旋转并重新识别四角');
     renderPager(); renderSource(); processActive();
   }
+  function canvasToJpegBytes(canvas, quality){
+    var dataUrl = canvas.toDataURL('image/jpeg', quality);
+    var b64 = dataUrl.split(',')[1];
+    var bin = atob(b64);
+    var len = bin.length, arr = new Uint8Array(len);
+    for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+  function strToU8(str){
+    var out = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+    return out;
+  }
+  function buildPdf(jpegs){
+    var n = jpegs.length;
+    var A4L = 841.89, A4P = 595.28;
+    var pages = [], i;
+    for (i = 0; i < n; i++){
+      var j = jpegs[i];
+      var pw = j.w >= j.h ? A4L : A4P;
+      var ph = j.w >= j.h ? A4P : A4L;
+      var sc = Math.min(pw / j.w, ph / j.h);
+      var dw = j.w * sc, dh = j.h * sc;
+      pages.push({ pw: pw, ph: ph, dx: (pw - dw) / 2, dy: (ph - dh) / 2, dw: dw, dh: dh });
+    }
+    var objs = [];
+    function addObj(num, chunks){ objs.push({ num: num, chunks: chunks }); }
+    var kids = [];
+    for (i = 0; i < n; i++) kids.push((3 + 3 * i) + ' 0 R');
+    addObj(1, [strToU8('<< /Type /Catalog /Pages 2 0 R >>')]);
+    addObj(2, [strToU8('<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>')]);
+    for (i = 0; i < n; i++){
+      var p = pages[i];
+      var pageNum = 3 + 3 * i, contNum = 4 + 3 * i, imgNum = 5 + 3 * i;
+      addObj(pageNum, [strToU8('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + p.pw.toFixed(2) + ' ' + p.ph.toFixed(2) + '] /Resources << /XObject << /Im0 ' + imgNum + ' 0 R >> >> /Contents ' + contNum + ' 0 R >>')]);
+      var content = 'q ' + p.dw.toFixed(2) + ' 0 0 ' + p.dh.toFixed(2) + ' ' + p.dx.toFixed(2) + ' ' + p.dy.toFixed(2) + ' cm /Im0 Do Q\n';
+      var cu8 = strToU8(content);
+      addObj(contNum, [strToU8('<< /Length ' + cu8.length + ' >>\nstream\n'), cu8, strToU8('\nendstream')]);
+      var jpg = jpegs[i].bytes;
+      addObj(imgNum, [strToU8('<< /Type /XObject /Subtype /Image /Width ' + jpegs[i].w + ' /Height ' + jpegs[i].h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n'), jpg, strToU8('\nendstream')]);
+    }
+    var chunks = [], offsets = {}, pos = 0;
+    function push(u8){ chunks.push(u8); pos += u8.length; }
+    push(strToU8('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'));
+    for (var k = 0; k < objs.length; k++){
+      var o = objs[k];
+      offsets[o.num] = pos;
+      push(strToU8(o.num + ' 0 obj\n'));
+      for (var c = 0; c < o.chunks.length; c++) push(o.chunks[c]);
+      push(strToU8('\nendobj\n'));
+    }
+    var maxNum = 2 + 3 * n;
+    var xrefPos = pos;
+    var xref = 'xref\n0 ' + (maxNum + 1) + '\n0000000000 65535 f \n';
+    for (var num = 1; num <= maxNum; num++){
+      var off = offsets[num] || 0;
+      xref += ('0000000000' + off).slice(-10) + ' 00000 n \n';
+    }
+    push(strToU8(xref));
+    push(strToU8('trailer\n<< /Size ' + (maxNum + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n'));
+    var total = 0;
+    for (k = 0; k < chunks.length; k++) total += chunks[k].length;
+    var out = new Uint8Array(total), off2 = 0;
+    for (k = 0; k < chunks.length; k++){ out.set(chunks[k], off2); off2 += chunks[k].length; }
+    return out;
+  }
+  function downloadBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    setStatus('已保存：' + name);
+  }
+  function savePdfOne(p){
+    if (!p){ setStatus('请先选择图片'); return; }
+    if (!p.resultCanvas){ setStatus('处理失败，请重试'); return; }
+    setStatus('正在生成 PDF，请稍候……');
+    setTimeout(function(){
+      try {
+        var bytes = canvasToJpegBytes(p.resultCanvas, 0.95);
+        var jpegs = [{ bytes: bytes, w: p.resultCanvas.width, h: p.resultCanvas.height }];
+        var pdf = buildPdf(jpegs);
+        var name = (p.name || '扫描件').replace(/\.[^.]+$/, '') + '_扫描件.pdf';
+        downloadBlob(new Blob([pdf], { type: 'application/pdf' }), name);
+      } catch (err) { setStatus('PDF 生成失败，请重试'); }
+    }, 30);
+  }
+  function savePdfAll(list){
+    if (!list.length){ setStatus('没有可导出的页面'); return; }
+    setStatus('正在生成 PDF，请稍候……');
+    setTimeout(function(){
+      try {
+        var jpegs = [];
+        for (var i = 0; i < list.length; i++){
+          var p = list[i];
+          if (!p.resultCanvas) continue;
+          var bytes = canvasToJpegBytes(p.resultCanvas, 0.95);
+          jpegs.push({ bytes: bytes, w: p.resultCanvas.width, h: p.resultCanvas.height });
+        }
+        if (!jpegs.length){ setStatus('没有可导出的页面'); return; }
+        var pdf = buildPdf(jpegs);
+        var base = (list[0].name || '扫描件').replace(/\.[^.]+$/, '');
+        var name = list.length === 1 ? (base + '_扫描件.pdf') : ('扫描件_' + list.length + '页.pdf');
+        downloadBlob(new Blob([pdf], { type: 'application/pdf' }), name);
+      } catch (err) { setStatus('PDF 生成失败，请重试'); }
+    }, 30);
+  }
+
   function exportActive(){
     var p = active(); if (!p){ setStatus('请先选择图片'); return; }
     processActive();
+    if (settings.fmt === 'pdf'){ savePdfOne(p); return; }
     var rc = p.resultCanvas;
     if (!rc){ setStatus('处理失败，请重试'); return; }
     var mime = settings.fmt === 'jpeg' ? 'image/jpeg' : 'image/png';
@@ -792,7 +903,7 @@
   }
   bindSeg('filterSeg', 'filter', function(){ processActive(); });
   bindSeg('sizeSeg', 'size', function(){ processActive(); });
-  bindSeg('fmtSeg', 'fmt', function(){ setStatus('保存格式已切换为 ' + (settings.fmt === 'jpeg' ? 'JPG' : 'PNG')); });
+  bindSeg('fmtSeg', 'fmt', function(){ setStatus('保存格式已切换为 ' + (settings.fmt === 'jpeg' ? 'JPG' : (settings.fmt === 'pdf' ? 'PDF 文档' : 'PNG'))); });
 
   $('rotateLeft').addEventListener('click', function(){ rotateActive(-1); });
   $('rotateRight').addEventListener('click', function(){ rotateActive(1); });
@@ -839,6 +950,18 @@
   $('saveOne').addEventListener('click', exportActive);
   $('saveAll').addEventListener('click', function(){
     if (!pages.length){ setStatus('请先添加图片'); return; }
+    if (settings.fmt === 'pdf'){
+      setStatus('正在逐页处理并生成 PDF，请稍候……');
+      var pi = 0;
+      function pstep(){
+        if (pi >= pages.length){ savePdfAll(pages.slice()); return; }
+        setActive(pages[pi].id);
+        pi++;
+        setTimeout(pstep, 60);
+      }
+      pstep();
+      return;
+    }
     var i = 0;
     function next(){
       if (i >= pages.length){ setStatus('已逐页保存全部 ' + pages.length + ' 张扫描件'); return; }
@@ -860,10 +983,10 @@
 <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
 <a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/photo-scanner" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
 <a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/photo-scanner" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
-<a href="https://pan.quark.cn/s/f91e679f399c" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
-<a href="https://pan.baidu.com/s/1775LO9RDGo_ic6wECx1SMA" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
+<a href="https://pan.quark.cn/s/86fab76ef50a" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
+<a href="https://pan.baidu.com/s/1uetzFcl4y7WWMp958BvuFQ" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
 </div>
-<div style="margin-top:8px">夸克提取码：<b>2380</b> ｜ 百度提取码：<b>weu0</b></div>
+<div style="margin-top:8px">夸克提取码：<b>6322</b> ｜ 百度提取码：<b>oz6b</b></div>
 <div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/photo-scanner-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
 </div>
 </body>
