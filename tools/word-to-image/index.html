@@ -459,7 +459,8 @@
     if (pPr){
       var ps = firstEl(pPr, 'pStyle'); if (ps) pp.style = attrOf(ps, 'val') || '';
       if (firstEl(pPr, 'numPr')) pp.isList = true;
-      if (firstEl(pPr, 'pageBreakBefore')) pp.pageBreakBefore = true;
+      var pbb = firstEl(pPr, 'pageBreakBefore');
+      if (pbb){ var pbbv = attrOf(pbb, 'val'); pp.pageBreakBefore = !(pbbv === '0' || pbbv === 'false'); }
       readParaProps(pPr, pp);
     }
     var styleId = pp.style || '';
@@ -856,7 +857,7 @@
     function colX(){ return ML + ci * (cw + COL_SPACE); }
     function startPage(){ cur = { items: [] }; pages.push(cur); ci = 0; y = MT; }
     function nextCol(){ if (ci < COLS - 1){ ci++; y = MT; } else startPage(); }
-    function need(h){ if (y + h > PAGE_H - MB) nextCol(); }
+    function need(h){ if (y + h > PAGE_H - MB && (cur.items.length || y > MT)) nextCol(); }
     startPage();
 
     for (var bi = 0; bi < blocks.length; bi++){
@@ -945,6 +946,7 @@
         y += 10;
       }
     }
+    while (pages.length > 1 && !pages[pages.length - 1].items.length) pages.pop();
     return pages;
   }
 
@@ -1166,10 +1168,10 @@
 <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
 <a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/word-to-image" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
 <a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/word-to-image" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
-<a href="https://pan.quark.cn/s/7902b38d7e03" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
-<a href="https://pan.baidu.com/s/1zzpu8cvfLNZJn16evS4LGQ" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
+<a href="https://pan.quark.cn/s/ef5bd88acebc" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
+<a href="https://pan.baidu.com/s/1I6jjH9FIahKmKdzSh7-qeQ" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
 </div>
-<div style="margin-top:8px">夸克提取码：<b>4784</b> ｜ 百度提取码：<b>2j82</b></div>
+<div style="margin-top:8px">夸克提取码：<b>5402</b> ｜ 百度提取码：<b>hwzu</b></div>
 <div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/word-to-image-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
 </div>
 </body>
