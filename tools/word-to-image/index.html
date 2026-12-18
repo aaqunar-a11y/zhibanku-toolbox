@@ -468,7 +468,15 @@
               var rv = xfs[xi].getAttribute('rot');
               if (rv){ rot = parseFloat(rv) / 60000; break; }
             }
-            runs.push({ anchor: { h: ph, v: pv, behind: (an.getAttribute('behindDoc') === '1'), rot: rot },
+            var relH = parseInt(an.getAttribute('relativeHeight') || '0', 10) || 0;
+            var bright = 0, contrast = 0;
+            var lums = allByLocal(b0, 'lum');
+            if (lums.length){
+              bright = parseFloat(lums[0].getAttribute('bright') || '0') || 0;
+              contrast = parseFloat(lums[0].getAttribute('contrast') || '0') || 0;
+            }
+            runs.push({ anchor: { h: ph, v: pv, behind: (an.getAttribute('behindDoc') === '1'), rot: rot,
+                                  relH: relH, bright: bright, contrast: contrast },
                         image: embed, w: ew, h: eh });
           } else if (embed){
             runs.push({ image: embed, w: ew, h: eh });
@@ -1012,8 +1020,9 @@
         else if (an.v.align === 'bottom') ay = vBase + ((vRel === 'page') ? PAGE_H : (vRel === 'margin' ? (PAGE_H - MT - MB) : 0)) - ah;
         else if (an.v.align) ay = vBase;
         else ay = vBase + an.v.off;
-        var item = { type: 'image', rel: a.image, x: ax, y: ay, w: aw, h: ah, rot: an.rot || 0 };
-        if (an.behind) pageObj.items.unshift(item); else pageObj.items.push(item);
+        var item = { type: 'image', rel: a.image, x: ax, y: ay, w: aw, h: ah, rot: an.rot || 0,
+                     behind: !!an.behind, relH: an.relH || 0, bright: an.bright || 0, contrast: an.contrast || 0 };
+        pageObj.items.push(item);
       }
     }
     startPage();
@@ -1206,26 +1215,41 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, cv.width, cv.height);
       ctx.setTransform(sc, 0, 0, sc, 0, 0);
-      for (var k = 0; k < pg.items.length; k++){
-        var it = pg.items[k];
-        if (it.type === 'image'){
-          var img = state.imgMap[it.rel];
-          if (img){
-            try {
-              if (it.rot){
-                ctx.save();
-                ctx.translate(it.x + it.w / 2, it.y + it.h / 2);
-                ctx.rotate(it.rot * Math.PI / 180);
-                ctx.drawImage(img, -it.w / 2, -it.h / 2, it.w, it.h);
-                ctx.restore();
-              } else {
-                ctx.drawImage(img, it.x, it.y, it.w, it.h);
-              }
-            } catch (e) {}
-          }
-        } else if (it.type === 'line') drawLine(ctx, it);
-        else if (it.type === 'tableRow') drawTableRow(ctx, it);
+      var behindImgs = [], frontImgs = [], contentItems = [];
+      for (var zk = 0; zk < pg.items.length; zk++){
+        var zit = pg.items[zk];
+        if (zit.type === 'image'){ if (zit.behind) behindImgs.push(zit); else frontImgs.push(zit); }
+        else contentItems.push(zit);
       }
+      behindImgs.sort(function(a, b){ return (a.relH || 0) - (b.relH || 0); });
+      frontImgs.sort(function(a, b){ return (a.relH || 0) - (b.relH || 0); });
+      function paintImg(it){
+        var img = state.imgMap[it.rel];
+        if (!img) return;
+        try {
+          ctx.save();
+          var bf = it.bright ? (1 + it.bright / 100000) : 0;
+          var cf = it.contrast ? (1 + it.contrast / 100000) : 0;
+          if (bf || cf){
+            try { ctx.filter = (bf ? 'brightness(' + bf.toFixed(2) + ') ' : '') + (cf ? 'contrast(' + cf.toFixed(2) + ')' : ''); } catch (e2) {}
+          }
+          if (it.rot){
+            ctx.translate(it.x + it.w / 2, it.y + it.h / 2);
+            ctx.rotate(it.rot * Math.PI / 180);
+            ctx.drawImage(img, -it.w / 2, -it.h / 2, it.w, it.h);
+          } else {
+            ctx.drawImage(img, it.x, it.y, it.w, it.h);
+          }
+          ctx.restore();
+        } catch (e) {}
+      }
+      for (var bi2 = 0; bi2 < behindImgs.length; bi2++) paintImg(behindImgs[bi2]);
+      for (var ck = 0; ck < contentItems.length; ck++){
+        var cit = contentItems[ck];
+        if (cit.type === 'line') drawLine(ctx, cit);
+        else if (cit.type === 'tableRow') drawTableRow(ctx, cit);
+      }
+      for (var fi2 = 0; fi2 < frontImgs.length; fi2++) paintImg(frontImgs[fi2]);
       state.canvases.push(cv);
       (function(idx, canvas){
         var wrap = document.createElement('div');
@@ -1377,10 +1401,10 @@
 <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
 <a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/word-to-image" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
 <a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/word-to-image" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
-<a href="https://pan.quark.cn/s/d23fa0c27483" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
-<a href="https://pan.baidu.com/s/1t5J2mT9o6rOcw_niFD_vzQ" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
+<a href="https://pan.quark.cn/s/cd3f921bd8b5" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
+<a href="https://pan.baidu.com/s/1WQDwPjy2DPeLaNh-5aRrig" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
 </div>
-<div style="margin-top:8px">夸克提取码：<b>3419</b> ｜ 百度提取码：<b>hl7m</b></div>
+<div style="margin-top:8px">夸克提取码：<b>3233</b> ｜ 百度提取码：<b>xir8</b></div>
 <div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/word-to-image-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
 </div>
 </body>
