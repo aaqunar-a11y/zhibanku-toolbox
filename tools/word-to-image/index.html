@@ -577,10 +577,48 @@
     }
     var sum = 0;
     for (var k = 0; k < colW.length; k++) sum += colW[k];
+    // 表格宽度/布局：tblW(dxa/pct/auto) + tblLayout(fixed/autofit)
+    var tblPr = firstEl(tbl, 'tblPr');
+    var targetW = 0, fixedLayout = false;
+    if (tblPr){
+      var lay = firstEl(tblPr, 'tblLayout');
+      if (lay && (attrOf(lay, 'type') || '') === 'fixed') fixedLayout = true;
+      var tw = firstEl(tblPr, 'tblW');
+      if (tw){
+        var tp = (attrOf(tw, 'type') || 'dxa');
+        var tv = parseFloat(attrOf(tw, 'w') || '0');
+        if (tp === 'pct' && tv > 0) targetW = maxW * tv / 5000;
+        else if (tp === 'dxa' && tv > 0) targetW = tv / 15;
+      }
+    }
+    if (!fixedLayout && targetW <= 0) targetW = maxW;
+    if (targetW > maxW) targetW = maxW;
+    if (targetW > 0 && sum > 0 && Math.abs(sum - targetW) > 1){
+      var scT = targetW / sum;
+      for (var k3 = 0; k3 < colW.length; k3++) colW[k3] *= scT;
+      sum = targetW;
+    }
     if (sum > maxW){
       var sc = maxW / sum;
       for (var k2 = 0; k2 < colW.length; k2++) colW[k2] *= sc;
       sum = maxW;
+    }
+    // 最小列宽保护（避免窄列导致单元格文字一行只有一两个字、行高暴涨）
+    var minCol = 26;
+    var needFix = false;
+    for (var k4 = 0; k4 < colW.length; k4++) if (colW[k4] < minCol) needFix = true;
+    if (needFix && colW.length){
+      var restW = sum, smallN = 0;
+      for (var k5 = 0; k5 < colW.length; k5++){ if (colW[k5] < minCol) smallN++; else restW -= colW[k5]; }
+      var room = Math.max(0, sum - smallN * minCol);
+      var restSum = 0;
+      for (var k6 = 0; k6 < colW.length; k6++) if (colW[k6] >= minCol) restSum += colW[k6];
+      for (var k7 = 0; k7 < colW.length; k7++){
+        if (colW[k7] < minCol) colW[k7] = minCol;
+        else if (restSum > 0) colW[k7] = Math.max(minCol, colW[k7] * room / restSum);
+      }
+      sum = 0;
+      for (var k8 = 0; k8 < colW.length; k8++) sum += colW[k8];
     }
     return { type: 'tbl', rows: rows, colW: colW, tableW: sum };
   }
@@ -744,8 +782,9 @@
         tokens.push({ text: part, font: font, size: sz, color: color, underline: !!r.underline, w: measureText(part, font) });
       }
     }
-    var leftInd = Math.max(0, info.left || 0);
-    var firstInd = Math.max(0, info.firstLine || 0);
+    var leftInd = Math.min(Math.max(0, info.left || 0), colW * 0.45);
+    var firstInd = Math.min(Math.max(0, info.firstLine || 0), colW * 0.45);
+    if (leftInd + firstInd > colW * 0.6) firstInd = Math.max(0, colW * 0.6 - leftInd);
     var lines = [], cur = [], curW = 0, curSize = baseSize;
     function lineMax(){ return Math.max(20, (lines.length === 0 ? colW - leftInd - firstInd : colW - leftInd)); }
     function flush(){
@@ -1127,10 +1166,10 @@
 <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
 <a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/word-to-image" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
 <a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/word-to-image" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
-<a href="https://pan.quark.cn/s/4b350a95c024" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
-<a href="https://pan.baidu.com/s/1a8BH501JwVacOzenZh9_LQ" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
+<a href="https://pan.quark.cn/s/7902b38d7e03" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
+<a href="https://pan.baidu.com/s/1zzpu8cvfLNZJn16evS4LGQ" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
 </div>
-<div style="margin-top:8px">夸克提取码：<b>7525</b> ｜ 百度提取码：<b>53xb</b></div>
+<div style="margin-top:8px">夸克提取码：<b>4784</b> ｜ 百度提取码：<b>2j82</b></div>
 <div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/word-to-image-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
 </div>
 </body>
