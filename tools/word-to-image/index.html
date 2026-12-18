@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Word 转图片 — DOCX 文档一键转高清图片 | 知办库</title>
-<meta name="description" content="Word 转图片在线工具：上传 .docx 格式的 Word 文档，在浏览器本地自动分页排版并转换为高清图片，支持多页预览、逐页保存或一键保存全部页，可导出 PNG 或 JPG，无需安装、文档不上传。">
+<meta name="description" content="Word 转图片在线工具：上传 .docx 格式的 Word 文档，在浏览器本地自动分页排版并转换为高清图片，支持多页预览、逐页保存或打包成压缩包一键下载全部页，可导出 PNG 或 JPG，无需安装、文档不上传。">
 <link rel="canonical" href="https://www.zhibanku.com/tools/word-to-image.html">
 <meta name="robots" content="index, follow">
 <style>
@@ -13,7 +13,8 @@
   main { max-width: 980px; margin: 0 auto; padding: 0 16px 60px; }
   .zbk-topnav { max-width: 980px; margin: 0 auto; padding: 12px 16px 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; line-height: 1.6; }
   h1 { font-size: 1.9rem; margin: 22px 0 8px; color: #111827; }
-  .lead { background: #eef4ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 0.98rem; color: #1e3a8a; margin-bottom: 24px; }
+  .lead { background: #eef4ff; border-left: 4px solid #3b82f6; padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 0.98rem; color: #1e3a8a; margin-bottom: 16px; }
+  .red-note { background: #fef2f2; border: 1px solid #fca5a5; border-left: 5px solid #dc2626; color: #b91c1c; font-weight: 600; font-size: 0.96rem; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 22px; }
   .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 20px; margin-bottom: 22px; }
   .card h2 { font-size: 1.25rem; margin-bottom: 12px; color: #1e40af; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
   .drop-zone { border: 2px dashed #93c5fd; border-radius: 12px; background: #f8fbff; padding: 18px; text-align: center; margin-bottom: 14px; transition: background 0.15s, border-color 0.15s; }
@@ -59,7 +60,8 @@
 </nav>
 <main>
   <h1>Word 转图片</h1>
-  <p class="lead">Word 转图片工具可以把 .docx 格式的 Word 文档一键转换为高清图片。点击下方「选择 Word 文件」按钮上传文档（也可以直接拖入），工具会在浏览器本地解析文字、表格和图片并自动按 A4 分页排版；下方会列出每一页的预览，点击某一页即可选中，再点击「保存当前页」或「保存全部页」按钮，把页面导出为 PNG 或 JPG 图片保存到本地。所有处理都在浏览器本地完成，文档不会上传到服务器。</p>
+  <p class="lead">Word 转图片工具可以把 .docx 格式的 Word 文档一键转换为高清图片。点击下方「选择 Word 文件」按钮上传文档（也可以直接拖入），工具会在浏览器本地解析文字、表格和图片并自动按 A4 分页排版；下方会列出每一页的预览，点击某一页即可选中，再点击「保存当前页」或「保存全部页（压缩包）」按钮，把页面导出为 PNG 或 JPG 图片保存到本地。所有处理都在浏览器本地完成，文档不会上传到服务器。</p>
+  <p class="red-note">⚠ 重要提示：本工具为浏览器本地自动排版，与 Word 原稿的字体、行距、分页可能略有差异（页眉页脚、分栏、文本框、公式等复杂版式无法完全还原）；目前仅支持 .docx 格式，重要文档请以 Word 原稿为准，导出后请先核对。</p>
 
   <div class="card">
     <h2>上传 Word 文档</h2>
@@ -92,7 +94,7 @@
     </div>
     <div class="btn-row">
       <button type="button" class="btn btn-success" id="saveOne">保存当前页</button>
-      <button type="button" class="btn btn-primary" id="saveAll">保存全部页</button>
+      <button type="button" class="btn btn-primary" id="saveAll">保存全部页（压缩包）</button>
       <button type="button" class="btn btn-secondary" id="clearAll">清空文档</button>
     </div>
   </div>
@@ -102,7 +104,7 @@
     <ol class="steps">
       <li>点击「选择 Word 文件」按钮，选中要转换的 .docx 文档，工具会自动解析并在下方生成每一页的预览图。</li>
       <li>点击预览图可以选中某一页（蓝色边框为当前页），在「导出选项」里选择输出清晰度（标准、高清、超清）和保存格式（PNG 或 JPG）。</li>
-      <li>点击「保存当前页」按钮导出选中的那一页图片，或点击「保存全部页」按钮把所有页面逐张保存到本地。</li>
+      <li>点击「保存当前页」按钮导出选中的那一页图片；点击「保存全部页（压缩包）」按钮会把所有页面图片打包成一个 ZIP 压缩包下载到本地。</li>
       <li>如果文档内容有更新，重新上传文件即可，旧预览会被替换；转换前请先保存好原始文档。</li>
     </ol>
   </div>
@@ -122,11 +124,11 @@
     <h2>常见问题</h2>
     <details>
       <summary>Word 转图片支持哪些文件格式？</summary>
-      <p>目前支持 .docx 格式的 Word 文档，可以识别正文、标题、加粗斜体、字号、颜色、表格和文档内的常见图片。旧版 .doc 文件需要先另存为 .docx。</p>
+      <p>目前支持 .docx 格式的 Word 文档，可以识别正文、标题、加粗斜体、字号、颜色、首行缩进、行距、表格和文档内的常见图片。旧版 .doc 文件需要先另存为 .docx。</p>
     </details>
     <details>
       <summary>转换后的图片保存在哪里？</summary>
-      <p>点击「保存当前页」或「保存全部页」按钮后，浏览器会把图片下载到您默认的下载文件夹中，文件名带有原文档名和页码，方便区分。</p>
+      <p>点击「保存当前页」会把单页图片下载到默认的下载文件夹；点击「保存全部页（压缩包）」会生成一个 ZIP 压缩包下载，解压后里面就是全部页面的图片。</p>
     </details>
     <details>
       <summary>文档会被上传到服务器吗？</summary>
@@ -156,13 +158,14 @@
   var PAGE_W = 794, PAGE_H = 1123;
   var ML = 82, MR = 82, MT = 76, MB = 80;
   var CONTENT_W = PAGE_W - ML - MR;
+  var BODY_PX = 15.5;
   var FONT_STACK = '"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","SimSun",sans-serif';
 
   function $(id){ return document.getElementById(id); }
   var fileInput = $('fileInput'), pickBtn = $('pickBtn'), dropZone = $('dropZone');
   var emptyHint = $('emptyHint'), pagesWrap = $('pagesWrap'), statusEl = $('status');
   var settings = { scale: 2, fmt: 'png' };
-  var state = { pages: [], canvases: [], active: 0, name: '', busy: false };
+  var state = { pages: [], canvases: [], active: 0, name: '', busy: false, imgMap: {} };
 
   function setStatus(msg){ statusEl.textContent = msg || ''; }
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
@@ -174,7 +177,7 @@
     return (italic ? 'italic ' : '') + (bold ? 'bold ' : '') + size + 'px ' + FONT_STACK;
   }
 
-  /* ---------------- 读取 docx（ZIP + XML） ---------------- */
+  /* ---------------- ZIP 读取（docx） ---------------- */
   function u16(u8, o){ return u8[o] | (u8[o + 1] << 8); }
   function u32(u8, o){ return (u8[o] | (u8[o + 1] << 8) | (u8[o + 2] << 16) | (u8[o + 3] << 24)) >>> 0; }
   function findEOCD(u8){
@@ -224,6 +227,52 @@
   }
   function decodeText(u8){ return new TextDecoder('utf-8').decode(u8); }
 
+  /* ---------------- ZIP 写出（打包图片） ---------------- */
+  var CRC_TABLE = (function(){
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++){
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u8){
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function makeZip(files){
+    var enc = new TextEncoder();
+    var parts = [], central = [], offset = 0;
+    function h16(v){ return [v & 255, (v >>> 8) & 255]; }
+    function h32(v){ return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+    for (var i = 0; i < files.length; i++){
+      var f = files[i];
+      var nameBytes = enc.encode(f.name);
+      var crc = crc32(f.data);
+      var lh = [0x50, 0x4b, 0x03, 0x04].concat(h16(20), h16(0x0800), h16(0), h16(0), h16(0), h32(crc), h32(f.data.length), h32(f.data.length), h16(nameBytes.length), h16(0));
+      parts.push(new Uint8Array(lh), nameBytes, f.data);
+      central.push({ nameBytes: nameBytes, crc: crc, size: f.data.length, offset: offset });
+      offset += 30 + nameBytes.length + f.data.length;
+    }
+    var cdStart = offset;
+    for (var j = 0; j < central.length; j++){
+      var c = central[j];
+      var ch = [0x50, 0x4b, 0x01, 0x02].concat(h16(20), h16(20), h16(0x0800), h16(0), h16(0), h16(0), h32(c.crc), h32(c.size), h32(c.size), h16(c.nameBytes.length), h16(0), h16(0), h16(0), h16(0), h32(0), h32(c.offset));
+      parts.push(new Uint8Array(ch), c.nameBytes);
+      offset += 46 + c.nameBytes.length;
+    }
+    var cdSize = offset - cdStart;
+    var eocd = [0x50, 0x4b, 0x05, 0x06].concat(h16(0), h16(0), h16(central.length), h16(central.length), h32(cdSize), h32(cdStart), h16(0));
+    parts.push(new Uint8Array(eocd));
+    var total = 0;
+    for (var k = 0; k < parts.length; k++) total += parts[k].length;
+    var out = new Uint8Array(total), o = 0;
+    for (var m = 0; m < parts.length; m++){ out.set(parts[m], o); o += parts[m].length; }
+    return out;
+  }
+
   /* ---------------- XML 解析 ---------------- */
   function childEls(el, name){
     var out = [];
@@ -254,12 +303,107 @@
     var out = [];
     if (!el) return out;
     var list = el.getElementsByTagName('*');
-    for (var i = 0; i < list.length; i++){
-      if (list[i].localName === name) out.push(list[i]);
-    }
+    for (var i = 0; i < list.length; i++) if (list[i].localName === name) out.push(list[i]);
     return out;
   }
 
+  /* ---------------- styles.xml 解析 ---------------- */
+  function readParaProps(pPr, o){
+    if (!pPr) return;
+    var jc = firstEl(pPr, 'jc'); if (jc) o.jc = attrOf(jc, 'val') || '';
+    var sp = firstEl(pPr, 'spacing');
+    if (sp){
+      var b = attrOf(sp, 'before'); if (b !== null) o.before = parseFloat(b) / 15;
+      var a = attrOf(sp, 'after'); if (a !== null) o.after = parseFloat(a) / 15;
+      var ln = attrOf(sp, 'line'); if (ln !== null){ o.line = parseFloat(ln); o.lineRule = attrOf(sp, 'lineRule') || 'auto'; }
+    }
+    var ind = firstEl(pPr, 'ind');
+    if (ind){
+      var fl = attrOf(ind, 'firstLine'); if (fl !== null) o.firstLine = parseFloat(fl) / 15;
+      var flc = attrOf(ind, 'firstLineChars'); if (flc !== null) o.firstLineChars = parseFloat(flc) / 100;
+      var lf = attrOf(ind, 'left'); if (lf !== null) o.left = parseFloat(lf) / 15;
+      var lfc = attrOf(ind, 'leftChars'); if (lfc !== null) o.leftChars = parseFloat(lfc) / 100;
+    }
+    var ol = firstEl(pPr, 'outlineLvl'); if (ol) o.outlineLvl = parseInt(attrOf(ol, 'val') || '-1', 10);
+  }
+  function parseStylesXml(xml){
+    var res = { byId: {}, defSz: 0, defBefore: null, defAfter: null, defLine: 0, defLineRule: '' };
+    if (!xml) return res;
+    var doc = new DOMParser().parseFromString(xml, 'application/xml');
+    var root = doc.documentElement;
+    // 文档默认
+    var dd = allByLocal(root, 'docDefaults');
+    if (dd.length){
+      var rPrD = allByLocal(dd[0], 'rPr')[0];
+      if (rPrD){ var sz0 = firstEl(rPrD, 'sz'); if (sz0) res.defSz = parseInt(attrOf(sz0, 'val') || '0', 10); }
+      var pPrD = allByLocal(dd[0], 'pPr')[0];
+      if (pPrD){ var o0 = {}; readParaProps(pPrD, o0); if (o0.before !== undefined) res.defBefore = o0.before; if (o0.after !== undefined) res.defAfter = o0.after; if (o0.line) { res.defLine = o0.line; res.defLineRule = o0.lineRule || 'auto'; } }
+    }
+    var styles = allByLocal(root, 'style');
+    for (var i = 0; i < styles.length; i++){
+      var st = styles[i];
+      if ((attrOf(st, 'type') || '') !== 'paragraph') continue;
+      var id = attrOf(st, 'styleId'); if (!id) continue;
+      var o = { id: id, name: '', basedOn: '', sz: 0, bold: false, jc: '', before: -1, after: -1, line: 0, lineRule: '', outlineLvl: -1, firstLine: 0, firstLineChars: 0, left: 0, leftChars: 0 };
+      var nm = firstEl(st, 'name'); if (nm) o.name = attrOf(nm, 'val') || '';
+      var bo = firstEl(st, 'basedOn'); if (bo) o.basedOn = attrOf(bo, 'val') || '';
+      var pPr = firstEl(st, 'pPr'); if (pPr){ var pp = {}; readParaProps(pPr, pp);
+        if (pp.jc !== undefined) o.jc = pp.jc;
+        if (pp.before !== undefined) o.before = pp.before;
+        if (pp.after !== undefined) o.after = pp.after;
+        if (pp.line) { o.line = pp.line; o.lineRule = pp.lineRule || 'auto'; }
+        if (pp.outlineLvl !== undefined) o.outlineLvl = pp.outlineLvl;
+        if (pp.firstLine !== undefined) o.firstLine = pp.firstLine;
+        if (pp.firstLineChars !== undefined) o.firstLineChars = pp.firstLineChars;
+        if (pp.left !== undefined) o.left = pp.left;
+        if (pp.leftChars !== undefined) o.leftChars = pp.leftChars;
+      }
+      var rPr = firstEl(st, 'rPr');
+      if (rPr){
+        var bEl = firstEl(rPr, 'b'); if (bEl){ var bv = attrOf(bEl, 'val'); o.bold = !(bv === '0' || bv === 'false'); }
+        var sz = firstEl(rPr, 'sz'); if (sz) o.sz = parseInt(attrOf(sz, 'val') || '0', 10);
+      }
+      res.byId[id] = o;
+    }
+    // 解析继承链
+    function resolve(id, depth){
+      var o = res.byId[id];
+      if (!o || depth > 12) return o;
+      if (o._resolved) return o._resolved;
+      var base = o.basedOn && res.byId[o.basedOn] ? resolve(o.basedOn, depth + 1) : null;
+      var r = {};
+      for (var k in o){ if (k !== '_resolved') r[k] = o[k]; }
+      if (base){
+        if (!r.name) r.name = base.name;
+        if (!r.sz) r.sz = base.sz;
+        if (!r.bold) r.bold = base.bold;
+        if (!r.jc) r.jc = base.jc;
+        if (r.before < 0) r.before = base.before;
+        if (r.after < 0) r.after = base.after;
+        if (!r.line){ r.line = base.line; r.lineRule = base.lineRule; }
+        if (r.outlineLvl < 0) r.outlineLvl = base.outlineLvl;
+        if (!r.firstLine) r.firstLine = base.firstLine;
+        if (!r.firstLineChars) r.firstLineChars = base.firstLineChars;
+        if (!r.left) r.left = base.left;
+        if (!r.leftChars) r.leftChars = base.leftChars;
+      }
+      o._resolved = r;
+      return r;
+    }
+    for (var k2 in res.byId) resolve(k2, 0);
+    return res;
+  }
+  function headingLevelOf(name, id, outlineLvl){
+    var n = (name || '').toLowerCase();
+    var m = n.match(/(?:heading|标题|標題)\s*([1-6])/);
+    if (m) return parseInt(m[1], 10);
+    if (/^heading$/.test(n)) return 1;
+    if (/^(title|标题|標題)$/.test(n)) return 0;
+    if (outlineLvl >= 0 && outlineLvl <= 3) return outlineLvl + 1;
+    return -1;
+  }
+
+  /* ---------------- 文档解析 ---------------- */
   function parseRun(r, runs, inherited){
     var rPr = firstEl(r, 'rPr');
     var st = { bold: false, italic: false, underline: false, size: 0, color: '' };
@@ -267,7 +411,8 @@
     if (rPr){
       var b = firstEl(rPr, 'b');
       if (b){ var bv = attrOf(b, 'val'); st.bold = !(bv === '0' || bv === 'false'); }
-      if (firstEl(rPr, 'i')){ var iv = attrOf(firstEl(rPr, 'i'), 'val'); st.italic = !(iv === '0' || iv === 'false'); }
+      var iEl = firstEl(rPr, 'i');
+      if (iEl){ var iv = attrOf(iEl, 'val'); st.italic = !(iv === '0' || iv === 'false'); }
       var u = firstEl(rPr, 'u');
       if (u){ var uv = attrOf(u, 'val'); st.underline = !(uv === 'none'); }
       var sz = firstEl(rPr, 'sz');
@@ -281,7 +426,10 @@
       var ln = c.localName || c.nodeName;
       if (ln === 't'){ var txt = c.textContent || ''; if (txt) runs.push({ text: txt, bold: st.bold, italic: st.italic, underline: st.underline, size: st.size, color: st.color }); }
       else if (ln === 'tab'){ runs.push({ text: '    ', bold: st.bold, italic: st.italic, underline: false, size: st.size, color: st.color }); }
-      else if (ln === 'br'){ runs.push({ br: true }); }
+      else if (ln === 'br'){
+        var tp = attrOf(c, 'type') || '';
+        if (tp === 'page') runs.push({ pageBreak: true }); else runs.push({ br: true });
+      }
       else if (ln === 'drawing' || ln === 'pict' || ln === 'object'){
         var blips = allByLocal(c, 'blip');
         if (blips.length){
@@ -304,17 +452,69 @@
       else if (ln === 'hyperlink' || ln === 'ins' || ln === 'smartTag' || ln === 'sdt' || ln === 'sdtContent' || ln === 'fldSimple') collectRuns(c, runs);
     }
   }
-  function parseParagraph(p){
+  function parseParagraph(p, styles){
     var pPr = firstEl(p, 'pPr');
-    var style = '', jc = '', isList = false;
+    var pp = {};
     if (pPr){
-      var ps = firstEl(pPr, 'pStyle'); if (ps) style = attrOf(ps, 'val') || '';
-      var j = firstEl(pPr, 'jc'); if (j) jc = attrOf(j, 'val') || '';
-      if (firstEl(pPr, 'numPr')) isList = true;
+      var ps = firstEl(pPr, 'pStyle'); if (ps) pp.style = attrOf(ps, 'val') || '';
+      if (firstEl(pPr, 'numPr')) pp.isList = true;
+      if (firstEl(pPr, 'pageBreakBefore')) pp.pageBreakBefore = true;
+      readParaProps(pPr, pp);
     }
+    var styleId = pp.style || '';
+    var st = (styles && styles.byId[styleId]) || null;
+    if (st && st._resolved) st = st._resolved;
+    var info = computeStyleInfo(styleId, st, pp, styles);
     var runs = [];
     collectRuns(p, runs);
-    return { type: 'p', style: style, jc: jc, isList: isList, runs: runs };
+    return { type: 'p', info: info, jc: pp.jc || info.align || '', isList: !!pp.isList, pageBreakBefore: !!pp.pageBreakBefore, runs: runs };
+  }
+  function computeStyleInfo(styleId, st, pp, styles){
+    var name = st ? (st.name || '') : '';
+    var lvl = headingLevelOf(name, styleId, st ? st.outlineLvl : -1);
+    var szHalf = 0;
+    if (st && st.sz) szHalf = st.sz;
+    if (!szHalf && styles && styles.defSz) szHalf = styles.defSz;
+    var size = szHalf ? Math.round(szHalf / 2 * 96 / 72 * 10) / 10 : BODY_PX;
+    var bold = !!(st && st.bold);
+    var align = '';
+    var heading = false;
+    var before = 0, after = 6;
+    if (lvl === 0){ size = 28; bold = true; align = 'center'; before = 4; after = 14; heading = true; }
+    else if (lvl === 1){ size = 24; bold = true; before = 14; after = 7; heading = true; }
+    else if (lvl === 2){ size = 20.5; bold = true; before = 12; after = 6; heading = true; }
+    else if (lvl === 3){ size = 18; bold = true; before = 10; after = 5; heading = true; }
+    else if (lvl === 4){ size = 16.5; bold = true; before = 8; after = 4; heading = true; }
+    else if (/subtitle|副标题/i.test(name)){ size = 17; before = 2; after = 8; align = 'center'; }
+    if (st){
+      if (st.before >= 0) before = st.before;
+      if (st.after >= 0) after = st.after;
+      if (st.jc) align = st.jc;
+    }
+    if (pp.before !== undefined) before = pp.before;
+    if (pp.after !== undefined) after = pp.after;
+    var lineMul = 1.0, fixedLine = 0;
+    var lineSrc = (pp.line ? pp : null) || (st && st.line ? st : null);
+    if (lineSrc && lineSrc.line){
+      var rule = lineSrc.lineRule || 'auto';
+      if (rule === 'auto') lineMul = lineSrc.line / 240;
+      else fixedLine = lineSrc.line / 15;
+    } else if (styles && styles.defLine){
+      if ((styles.defLineRule || 'auto') === 'auto') lineMul = styles.defLine / 240;
+      else fixedLine = styles.defLine / 15;
+    }
+    var firstLine = 0, left = 0;
+    if (st){
+      if (st.firstLineChars) firstLine = st.firstLineChars * size;
+      else if (st.firstLine) firstLine = st.firstLine;
+      if (st.leftChars) left = st.leftChars * size;
+      else if (st.left) left = st.left;
+    }
+    if (pp.firstLineChars) firstLine = pp.firstLineChars * size;
+    else if (pp.firstLine) firstLine = pp.firstLine;
+    if (pp.leftChars) left = pp.leftChars * size;
+    else if (pp.left) left = pp.left;
+    return { size: size, bold: bold, align: align, heading: heading, before: before, after: after, lineMul: lineMul, fixedLine: fixedLine, firstLine: firstLine, left: left };
   }
   function cellText(tc){
     var ps = allByLocal(tc, 'p'), lines = [];
@@ -331,29 +531,65 @@
     var trs = childEls(tbl, 'tr');
     for (var i = 0; i < trs.length; i++){
       var cells = childEls(trs[i], 'tc'), row = [];
-      for (var j = 0; j < cells.length; j++) row.push({ text: cellText(cells[j]) });
+      for (var j = 0; j < cells.length; j++){
+        var tc = cells[j];
+        var tcPr = firstEl(tc, 'tcPr');
+        var span = 1;
+        if (tcPr){
+          var gs = firstEl(tcPr, 'gridSpan');
+          if (gs) span = parseInt(attrOf(gs, 'val') || '1', 10) || 1;
+        }
+        row.push({ text: cellText(tc), span: span });
+      }
       rows.push(row);
     }
-    return { type: 'tbl', rows: rows };
+    // 列宽（twips → px，1px = 15 twips）
+    var colW = [];
+    var grid = firstEl(tbl, 'tblGrid');
+    if (grid){
+      var cols = childEls(grid, 'gridCol');
+      for (var c = 0; c < cols.length; c++){
+        var w = parseFloat(attrOf(cols[c], 'w') || '0');
+        if (w > 0) colW.push(w / 15);
+      }
+    }
+    var maxCols = 0;
+    for (var r = 0; r < rows.length; r++){
+      var n = 0;
+      for (var cc = 0; cc < rows[r].length; cc++) n += rows[r][cc].span;
+      if (n > maxCols) maxCols = n;
+    }
+    if (colW.length < maxCols){
+      while (colW.length < maxCols) colW.push(CONTENT_W / maxCols);
+    } else if (colW.length > maxCols){
+      colW = colW.slice(0, maxCols);
+    }
+    var sum = 0;
+    for (var k = 0; k < colW.length; k++) sum += colW[k];
+    if (sum > CONTENT_W){
+      var sc = CONTENT_W / sum;
+      for (var k2 = 0; k2 < colW.length; k2++) colW[k2] *= sc;
+      sum = CONTENT_W;
+    }
+    return { type: 'tbl', rows: rows, colW: colW, tableW: sum };
   }
-  function walkBlocks(el, blocks){
+  function walkBlocks(el, blocks, styles){
     for (var i = 0; i < el.childNodes.length; i++){
       var c = el.childNodes[i];
       if (c.nodeType !== 1) continue;
       var ln = c.localName || c.nodeName;
-      if (ln === 'p') blocks.push(parseParagraph(c));
+      if (ln === 'p') blocks.push(parseParagraph(c, styles));
       else if (ln === 'tbl') blocks.push(parseTable(c));
-      else if (ln === 'sdt'){ var sc = firstEl(c, 'sdtContent'); if (sc) walkBlocks(sc, blocks); }
+      else if (ln === 'sdt'){ var sc = firstEl(c, 'sdtContent'); if (sc) walkBlocks(sc, blocks, styles); }
     }
   }
   function collectImageIds(blocks){
     var ids = [];
-    function scanRuns(runs){
-      for (var i = 0; i < runs.length; i++) if (runs[i].image) ids.push(runs[i].image);
-    }
     for (var i = 0; i < blocks.length; i++){
       var b = blocks[i];
-      if (b.type === 'p') scanRuns(b.runs);
+      if (b.type === 'p' && b.runs){
+        for (var j = 0; j < b.runs.length; j++) if (b.runs[j].image) ids.push(b.runs[j].image);
+      }
     }
     return ids;
   }
@@ -396,11 +632,14 @@
     var relsRaw = await zipRead(u8, entries, 'word/_rels/document.xml.rels');
     if (relsRaw) relsXml = decodeText(relsRaw);
     var rels = parseRels(relsXml);
+    var stylesXml = '';
+    var stylesRaw = await zipRead(u8, entries, 'word/styles.xml');
+    if (stylesRaw) stylesXml = decodeText(stylesRaw);
+    var styles = parseStylesXml(stylesXml);
     var doc = new DOMParser().parseFromString(docXml, 'application/xml');
     var body = firstEl(doc.documentElement, 'body');
     var blocks = [];
-    walkBlocks(body, blocks);
-    // 预加载图片
+    walkBlocks(body, blocks, styles);
     var ids = collectImageIds(blocks);
     var imgMap = {};
     for (var i = 0; i < ids.length; i++){
@@ -419,17 +658,6 @@
   }
 
   /* ---------------- 排版 ---------------- */
-  function styleInfo(style){
-    var s = (style || '').toLowerCase();
-    function has(a, b){ return s.indexOf(a) >= 0 || s.indexOf(b) >= 0; }
-    if (s === 'title' || s === '标题') return { size: 30, bold: true, before: 6, after: 16, align: 'center' };
-    if (s.indexOf('subtitle') >= 0 || s.indexOf('副标题') >= 0) return { size: 19, bold: false, before: 4, after: 10, align: 'center' };
-    if (has('heading1', '标题1') || s === 'heading 1') return { size: 26, bold: true, before: 16, after: 8, align: '' };
-    if (has('heading2', '标题2') || s === 'heading 2') return { size: 22, bold: true, before: 14, after: 7, align: '' };
-    if (has('heading3', '标题3') || s === 'heading 3') return { size: 19, bold: true, before: 12, after: 6, align: '' };
-    if (has('heading4', '标题4') || s === 'heading 4') return { size: 17, bold: true, before: 10, after: 6, align: '' };
-    return { size: 15.5, bold: false, before: 0, after: 7, align: '' };
-  }
   function splitTokens(text){
     var toks = [], cur = '';
     for (var i = 0; i < text.length; i++){
@@ -447,12 +675,13 @@
     return toks;
   }
   function layoutParagraph(block){
-    var info = styleInfo(block.style);
+    var info = block.info;
     var baseSize = info.size;
     var tokens = [];
     var runs = block.runs || [];
     for (var i = 0; i < runs.length; i++){
       var r = runs[i];
+      if (r.pageBreak){ tokens.push({ pageBreak: true }); continue; }
       if (r.br){ tokens.push({ br: true }); continue; }
       if (r.image){ tokens.push({ image: r.image, w: r.w || 240, h: r.h || 180 }); continue; }
       var sz = r.size || baseSize;
@@ -465,28 +694,30 @@
         tokens.push({ text: part, font: font, size: sz, color: color, underline: !!r.underline, w: measureText(part, font) });
       }
     }
+    var leftInd = Math.max(0, info.left || 0);
+    var firstInd = Math.max(0, info.firstLine || 0);
     var lines = [], cur = [], curW = 0, curSize = baseSize;
+    function lineMax(){ return (lines.length === 0 ? CONTENT_W - leftInd - firstInd : CONTENT_W - leftInd); }
     function flush(){
       if (!cur.length) return;
-      lines.push({ tokens: cur, width: curW, size: curSize });
+      var lh = Math.max(curSize * 1.32 * info.lineMul, info.fixedLine || 0, curSize * 1.1);
+      lines.push({ tokens: cur, width: curW, size: curSize, lineH: lh });
       cur = []; curW = 0; curSize = baseSize;
     }
     for (var k = 0; k < tokens.length; k++){
       var t = tokens[k];
+      if (t.pageBreak){ flush(); lines.push({ pageBreak: true }); continue; }
       if (t.br){ flush(); continue; }
-      if (t.image){
-        flush();
-        lines.push({ image: t, width: 0, size: 0 });
-        continue;
-      }
-      if (curW + t.w > CONTENT_W && curW > 0) flush();
-      if (t.w > CONTENT_W){
-        // 超长英文串，按字符切分
+      if (t.image){ flush(); lines.push({ image: t, width: 0, size: 0 }); continue; }
+      var maxW = lineMax();
+      if (curW + t.w > maxW && curW > 0) flush();
+      maxW = lineMax();
+      if (t.w > maxW){
         var buf = '', bw = 0;
         for (var ci = 0; ci < t.text.length; ci++){
           var ch = t.text[ci];
           var cw = measureText(ch, t.font);
-          if (bw + cw > CONTENT_W && bw > 0){
+          if (bw + cw > lineMax() && bw > 0){
             cur.push({ text: buf, font: t.font, size: t.size, color: t.color, underline: t.underline, w: bw });
             curW += bw; if (t.size > curSize) curSize = t.size;
             flush(); buf = ''; bw = 0;
@@ -502,7 +733,7 @@
       cur.push(t); curW += t.w; if (t.size > curSize) curSize = t.size;
     }
     flush();
-    return { lines: lines, info: info };
+    return lines;
   }
   function wrapPlainText(text, font, maxW){
     var out = [], paras = String(text || '').split('\n');
@@ -533,36 +764,61 @@
   function layoutDoc(blocks){
     var pages = [], cur = null, y = MT;
     function startPage(){ cur = { items: [] }; pages.push(cur); y = MT; }
-    startPage();
     function need(h){ if (y + h > PAGE_H - MB) startPage(); }
+    startPage();
 
     for (var bi = 0; bi < blocks.length; bi++){
       var b = blocks[bi];
       if (b.type === 'p'){
-        var lp = layoutParagraph(b);
-        var info = lp.info;
-        var lines = lp.lines;
+        if (b.pageBreakBefore && (y > MT || cur.items.length)) startPage();
+        var info = b.info;
+        var lines = layoutParagraph(b);
         if (!lines.length){
-          var eh = Math.max(10, info.size * 0.9);
+          var eh = Math.max(8, info.size * 0.9);
           need(eh); y += eh; continue;
+        }
+        // 计算段落总高（不含 before）
+        var totalH = 0, hs = [];
+        for (var t0 = 0; t0 < lines.length; t0++){
+          var ln0 = lines[t0];
+          if (ln0.image){
+            var iw0 = ln0.image.w || 240, ih0 = ln0.image.h || 180;
+            var sc0 = Math.min(1, CONTENT_W / iw0);
+            var dh0 = ih0 * sc0;
+            if (dh0 > PAGE_H - MT - MB){ sc0 = (PAGE_H - MT - MB) / ih0; dh0 = ih0 * sc0; }
+            hs.push(dh0 + 6);
+          } else if (ln0.pageBreak){ hs.push(0); }
+          else hs.push(ln0.lineH);
+          totalH += hs[t0];
+        }
+        totalH += info.before + info.after;
+        var usable = PAGE_H - MT - MB;
+        // 标题与后文保持同页：标题后至少留 2 行正文
+        if (info.heading && y > MT && y + totalH + info.size * 2.4 > PAGE_H - MB) startPage();
+        // 孤行控制：整段能放下但当前位置放不完时，若分页会留下 1 行孤行则整段挪到下一页
+        if (y > MT && totalH <= usable && y + totalH > PAGE_H - MB){
+          var fit = 0, yy = y + info.before;
+          for (var fi = 0; fi < hs.length; fi++){ if (yy + hs[fi] <= PAGE_H - MB){ fit++; yy += hs[fi]; } else break; }
+          if (fit < 2 || (lines.length - fit) < 2) startPage();
         }
         for (var li = 0; li < lines.length; li++){
           var ln = lines[li];
+          if (ln.pageBreak){ if (y > MT || cur.items.length) startPage(); continue; }
           if (ln.image){
             var iw = ln.image.w || 240, ih = ln.image.h || 180;
             var sc = Math.min(1, CONTENT_W / iw);
             var dw = iw * sc, dh = ih * sc;
-            if (dh > PAGE_H - MT - MB) { sc = (PAGE_H - MT - MB) / ih; dw = iw * sc; dh = ih * sc; }
+            if (dh > PAGE_H - MT - MB){ sc = (PAGE_H - MT - MB) / ih; dw = iw * sc; dh = ih * sc; }
             need(dh + 6);
             cur.items.push({ type: 'image', rel: ln.image.image, x: ML + (CONTENT_W - dw) / 2, y: y, w: dw, h: dh });
             y += dh + 6;
           } else {
-            var lineH = ln.size * 1.66;
+            var lineH = ln.lineH;
             if (li === 0) lineH += info.before;
             need(lineH);
-            var lx = ML;
-            if (b.jc === 'center' || (!b.jc && info.align === 'center')) lx = ML + (CONTENT_W - ln.width) / 2;
-            else if (b.jc === 'right') lx = ML + (CONTENT_W - ln.width);
+            var lx = ML + (li === 0 ? Math.max(0, info.left || 0) + Math.max(0, info.firstLine || 0) : Math.max(0, info.left || 0));
+            if (b.jc === 'center' || info.align === 'center') lx = ML + (CONTENT_W - ln.width) / 2;
+            else if (b.jc === 'right' || info.align === 'right' || info.align === 'end') lx = ML + (CONTENT_W - ln.width);
             cur.items.push({ type: 'line', x: lx, y: y, h: lineH, size: ln.size, tokens: ln.tokens });
             y += lineH;
           }
@@ -571,25 +827,28 @@
       } else if (b.type === 'tbl'){
         var rows = b.rows || [];
         if (!rows.length) continue;
-        var ncol = 0;
-        for (var ri = 0; ri < rows.length; ri++) if (rows[ri].length > ncol) ncol = rows[ri].length;
-        if (!ncol) continue;
-        var colW = CONTENT_W / ncol;
-        var padX = 6, padY = 5;
+        var colW = b.colW, ncol = colW.length, tableW = b.tableW;
+        var padX = 5, padY = 4;
         for (var r2 = 0; r2 < rows.length; r2++){
           var isHead = r2 === 0;
-          var font = makeFont(13.5, isHead, false);
-          var lh = 13.5 * 1.55;
-          var cellLines = [], maxLines = 1;
-          for (var c = 0; c < ncol; c++){
-            var txt = rows[r2][c] ? rows[r2][c].text : '';
-            var wl = wrapPlainText(txt, font, colW - padX * 2);
-            cellLines.push(wl);
+          var font = makeFont(12.5, isHead, false);
+          var lh = 12.5 * 1.45;
+          var cellsOut = [], maxLines = 1, cx = 0;
+          var rowCells = rows[r2];
+          for (var c = 0; c < rowCells.length; c++){
+            var cell = rowCells[c];
+            var span = Math.max(1, Math.min(cell.span || 1, ncol - cx));
+            var cw = 0;
+            for (var s = 0; s < span; s++) cw += colW[cx + s] || 0;
+            var wl = wrapPlainText(cell.text, font, Math.max(20, cw - padX * 2));
             if (wl.length > maxLines) maxLines = wl.length;
+            cellsOut.push({ x: cx, w: cw, lines: wl });
+            cx += span;
           }
           var rowH = maxLines * lh + padY * 2;
+          if (rowH > PAGE_H - MT - MB) rowH = PAGE_H - MT - MB;
           need(rowH);
-          cur.items.push({ type: 'tableRow', y: y, h: rowH, cells: cellLines, colW: colW, padX: padX, padY: padY, lh: lh, font: font, head: isHead });
+          cur.items.push({ type: 'tableRow', y: y, h: rowH, cells: cellsOut, tableW: tableW, padX: padX, padY: padY, lh: lh, font: font, head: isHead });
           y += rowH;
         }
         y += 10;
@@ -601,7 +860,7 @@
   /* ---------------- 绘制 ---------------- */
   function drawLine(ctx, item){
     var tx = item.x;
-    var base = item.y + item.h * 0.74;
+    var base = item.y + item.h * 0.5 + item.size * 0.35;
     for (var i = 0; i < item.tokens.length; i++){
       var t = item.tokens[i];
       ctx.font = t.font;
@@ -620,22 +879,24 @@
     }
   }
   function drawTableRow(ctx, it){
-    if (it.head){ ctx.fillStyle = '#f1f4f8'; ctx.fillRect(ML, it.y, it.colW * it.cells.length, it.h); }
+    if (it.head){ ctx.fillStyle = '#f1f4f8'; ctx.fillRect(ML, it.y, it.tableW, it.h); }
     ctx.strokeStyle = '#8a94a6';
     ctx.lineWidth = 1;
-    ctx.strokeRect(ML, it.y, it.colW * it.cells.length, it.h);
+    ctx.strokeRect(ML, it.y, it.tableW, it.h);
     for (var c = 1; c < it.cells.length; c++){
-      ctx.beginPath(); ctx.moveTo(ML + c * it.colW, it.y); ctx.lineTo(ML + c * it.colW, it.y + it.h); ctx.stroke();
+      var vx = ML + it.cells[c].x;
+      ctx.beginPath(); ctx.moveTo(vx, it.y); ctx.lineTo(vx, it.y + it.h); ctx.stroke();
     }
     ctx.font = it.font;
     ctx.fillStyle = '#1a1a1a';
     ctx.textBaseline = 'alphabetic';
     for (var ci = 0; ci < it.cells.length; ci++){
-      var lines = it.cells[ci];
+      var cell = it.cells[ci];
+      var lines = cell.lines;
       for (var li = 0; li < lines.length; li++){
         var line = lines[li];
-        var x = ML + ci * it.colW + it.padX;
-        if (it.head) x = ML + ci * it.colW + (it.colW - line.width) / 2;
+        var x = ML + cell.x + it.padX;
+        if (it.head) x = ML + cell.x + (cell.w - line.width) / 2;
         var by = it.y + it.padY + li * it.lh + it.lh * 0.78;
         ctx.fillText(line.text, x, by);
       }
@@ -697,16 +958,42 @@
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
     setStatus('已保存：' + name);
   }
+  function canvasToBlob(cv){
+    return new Promise(function(resolve){
+      var mime = settings.fmt === 'jpeg' ? 'image/jpeg' : 'image/png';
+      cv.toBlob(function(blob){ resolve(blob); }, mime, 0.95);
+    });
+  }
   function saveCanvas(idx){
     var cv = state.canvases[idx];
     if (!cv){ setStatus('请先上传 Word 文档'); return; }
-    var mime = settings.fmt === 'jpeg' ? 'image/jpeg' : 'image/png';
     var ext = settings.fmt === 'jpeg' ? 'jpg' : 'png';
     var base = (state.name || '文档').replace(/\.[^.]+$/, '');
-    cv.toBlob(function(blob){
+    canvasToBlob(cv).then(function(blob){
       if (!blob){ setStatus('导出失败，请重试'); return; }
       downloadBlob(blob, base + '_第' + (idx + 1) + '页.' + ext);
-    }, mime, 0.95);
+    });
+  }
+  async function saveAllZip(){
+    var list = state.canvases;
+    if (!list.length){ setStatus('请先上传 Word 文档'); return; }
+    var ext = settings.fmt === 'jpeg' ? 'jpg' : 'png';
+    var base = (state.name || '文档').replace(/\.[^.]+$/, '');
+    setStatus('正在打包全部 ' + list.length + ' 页图片，请稍候……');
+    try {
+      var files = [];
+      for (var i = 0; i < list.length; i++){
+        var blob = await canvasToBlob(list[i]);
+        if (!blob) continue;
+        var buf = new Uint8Array(await blob.arrayBuffer());
+        var no = String(i + 1);
+        if (no.length < 2) no = '0' + no;
+        files.push({ name: base + '_第' + no + '页.' + ext, data: buf });
+      }
+      if (!files.length){ setStatus('没有可打包的图片'); return; }
+      var zip = makeZip(files);
+      downloadBlob(new Blob([zip], { type: 'application/zip' }), base + '_全部图片.zip');
+    } catch (err) { setStatus('打包失败，请重试'); }
   }
 
   /* ---------------- 交互 ---------------- */
@@ -730,7 +1017,7 @@
         state.imgMap = res.imgMap;
         state.active = 0;
         renderPages();
-        setStatus('已生成 ' + pages.length + ' 页预览图，点击「保存当前页」或「保存全部页」导出图片');
+        setStatus('已生成 ' + pages.length + ' 页预览图，点击「保存当前页」或「保存全部页（压缩包）」导出图片');
       }).catch(function(){
         setStatus('无法解析该文件，请确认它是有效的 .docx 文档');
       }).then(function(){ state.busy = false; });
@@ -773,18 +1060,7 @@
     setStatus('保存格式已切换为 ' + (settings.fmt === 'jpeg' ? 'JPG' : 'PNG'));
   });
   $('saveOne').addEventListener('click', function(){ saveCanvas(state.active); });
-  $('saveAll').addEventListener('click', function(){
-    if (!state.canvases.length){ setStatus('请先上传 Word 文档'); return; }
-    var i = 0, n = state.canvases.length;
-    setStatus('正在逐页保存共 ' + n + ' 张图片……');
-    function next(){
-      if (i >= n){ setStatus('已保存全部 ' + n + ' 页图片'); return; }
-      saveCanvas(i);
-      i++;
-      setTimeout(next, 400);
-    }
-    next();
-  });
+  $('saveAll').addEventListener('click', function(){ saveAllZip(); });
   $('clearAll').addEventListener('click', function(){
     state.pages = []; state.canvases = []; state.active = 0; state.name = '';
     pagesWrap.innerHTML = ''; pagesWrap.hidden = true; emptyHint.hidden = false;
@@ -798,10 +1074,10 @@
 <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
 <a href="https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/word-to-image" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">GitHub 开源源码</a>
 <a href="https://gitee.com/xie881018/go-go-go/tree/main/tools/word-to-image" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">Gitee 开源源码（国内）</a>
-<a href="https://pan.quark.cn/s/38a38755e8e9" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
-<a href="https://pan.baidu.com/s/1ax-oow3kiK6003L47SEkSQ" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
+<a href="https://pan.quark.cn/s/332471a0ef2c" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">夸克网盘下载</a>
+<a href="https://pan.baidu.com/s/19UW3eq97P3WK7TbxjW2KWg" target="_blank" rel="noopener" style="display:inline-block;border:1px solid var(--line,#e5e7eb);background:#2563eb;color:#fff;border-radius:9px;padding:9px 15px;font-size:14px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0">百度网盘下载</a>
 </div>
-<div style="margin-top:8px">夸克提取码：<b>4673</b> ｜ 百度提取码：<b>qlt8</b></div>
+<div style="margin-top:8px">夸克提取码：<b>4289</b> ｜ 百度提取码：<b>9q1n</b></div>
 <div style="margin-top:6px"><a href="https://www.zhibanku.com/tools/word-to-image-download.html" style="color:#2563eb;text-decoration:none">查看绿色版下载页 →</a></div>
 </div>
 </body>
