@@ -13,7 +13,7 @@ Word 转图片在线工具：上传 .docx 格式的 Word 文档，在浏览器�
 1. 解压 `word-to-image-portable-win-x64.zip` 到任意文件夹。
 2. 双击 `word-to-image.html`，浏览器直接打开，所有解析、排版与导出均在本地完成，不上传文档，断网可用。
 3. 点击「选择 Word 文件」上传 .docx 文档，预览生成后选择清晰度与保存格式，点击「保存当前页」或「保存全部页（压缩包）」导出图片。
-4. 批量转换：一次选中多个 .docx 文件，点击「批量转换并打包（多文件）」，自动按文档分目录打包全部图片为一个 ZIP。
+4. 批量转换：一次选中多个 .docx 文件，点击「批量转换并打包（多文件）」，只显示转换进度、不渲染缩略图，完成后自动按文档分目录打包全部图片为一个 ZIP。
 
 - 在线使用：<https://www.zhibanku.com/tools/word-to-image.html>
 - 开源仓库（GitHub）：<https://github.com/aaqunar-a11y/zhibanku-toolbox/tree/main/tools/word-to-image>
